@@ -1,10 +1,10 @@
 # TLRecord
 
-**Never miss a TikTok LIVE.** TLRecord is an Android app that watches the creators you choose and records their LIVE streams to your phone the moment they go on air, so you can rewatch them later. It's a self-hosted take on apps like TKRec: everything runs on your own device, with no account, no server and no subscription.
+**Never miss a TikTok LIVE.** TLRecord is an Android app that watches the creators you choose and records their LIVE streams to your phone the moment they go on air, so you can rewatch them later. It's a self-hosted take on apps like TKRec: everything runs on your own device, with no account, no server and no subscription. The free version records one LIVE at a time; **TLRecord Pro**, a one-time purchase on Samsung Galaxy Store, records several at once.
 
 ![TLRecord screens: Watching, Library, a creator page and the player](docs/screenshots.png)
 
-<sub>Screens captured by CI on an Android 14 emulator, with sample data.</sub>
+<sub>Screens captured by CI on an Android emulator, with sample data.</sub>
 
 ## Features
 
@@ -15,6 +15,7 @@
 - **MP4 conversion.** LIVEs arrive as FLV. TLRecord rewrites them into MP4 afterwards with its own FLV parser and Android's MediaMuxer (no re-encoding, so it's quick and lossless) so they play everywhere.
 - **Past recordings you're allowed to keep.** See [below](#past-lives).
 - **LIVE alerts.** Get notified when a creator goes LIVE, with a one-tap Record button if auto-record is off for them.
+- **TLRecord Pro.** The free version records one LIVE at a time; if a second creator goes LIVE, TLRecord tells you instead of silently skipping them. Pro is a one-time unlock that records several at once.
 - **Liquid-glass design.** A floating frosted tab bar whose selection lens glides and stretches between tabs, frosted top bars that blur the list scrolling beneath them, glass cards over a soft brand glow, and smoked-glass player controls. Light and dark themes, Inter typeface, adaptive/themed icon. Live blur needs Android 12+; Android 10–11 get a solid frosted tint instead.
 
 ## Past LIVEs
@@ -32,18 +33,20 @@ TLRecord doesn't scrape third-party sites that re-host other people's streams.
 
 ## Install
 
-1. Open the latest run of the **Android** workflow under [Actions](../../actions), or the [Releases](../../releases) page once a version is tagged.
-2. Download `TLRecord.apk` to your phone and open it. Android will ask you to allow installs from your browser or file manager the first time.
-3. Open TLRecord, add a creator and leave **Watching** on.
+- **Samsung Galaxy Store** (once published): search for TLRecord. This version can unlock Pro in the app.
+- **GitHub**: download `TLRecord.apk` from the [Releases](../../releases) page (or the latest **Android** workflow run under [Actions](../../actions)) and open it on your phone. Android asks you to allow installs from your browser the first time. This version has the same free limit, and its Pro button links to Galaxy Store.
 
-For reliable background recording, open **Settings → Battery optimisation** and set TLRecord to *Unrestricted*. Some phones (Xiaomi, Huawei, Samsung and others) also have their own "app sleep" lists that TLRecord should be kept out of.
+Then add a creator and leave **Watching** on.
+
+For reliable background recording, open TLRecord's **Settings → Battery optimisation** and set TLRecord to *Unrestricted*. Some phones (Xiaomi, Huawei, Samsung and others) also have their own "app sleep" lists that TLRecord should be kept out of.
 
 ## How it works
 
 - `tiktok/` reads the same public endpoints tiktok.com uses to show a LIVE: the creator's room, whether it's on air, and its stream addresses. It prefers H.264 streams so recordings can become MP4s.
-- `record/RecorderService` is a foreground service that runs only while watching or recording. It shows a persistent notification and holds a partial wake lock so checks keep happening with the screen off.
+- `record/RecorderService` is a foreground service that runs only while watching or recording, with a persistent notification. Between checks it lets the phone sleep: `MonitorAlarmReceiver` wakes it for the next check, and a wake lock is held only for the few seconds a check takes and while a stream is being saved. When the phone is idle, Android may space checks out.
 - `record/LiveRecorder` streams the FLV straight to disk, starts a new part if the connection drops mid-LIVE, and hands finished parts to `FlvToMp4` for MP4 conversion (Media3 Transformer is the fallback).
 - `data/Store` keeps the watchlist, library and settings in a small JSON file.
+- `pro/` decides who has Pro. The `galaxy` build flavor sells it with Samsung In-App Purchase (item `tlrecord_pro`); the `github` flavor links to Galaxy Store.
 - `ui/` is Jetpack Compose with Material 3. `ui/glass/` holds the glass system: live backdrop blur via [Haze](https://github.com/chrisbanes/haze), lit edges, the floating tab bar and the frosted scaffold every screen uses.
 
 Recordings are saved in the app's own folder (`Android/data/com.tlrecord.app/files/Movies/TLRecord`) until you save them to your gallery.
@@ -57,20 +60,25 @@ TikTok only serves 18+ LIVEs to signed-in adults. If you want to record those, p
 Requirements: JDK 17 and the Android SDK (Android Studio Ladybug or newer works).
 
 ```bash
-./gradlew assembleDebug          # app/build/outputs/apk/debug/app-debug.apk
-./gradlew testDebugUnitTest      # parser tests
+./gradlew assembleGalaxyDebug       # Galaxy Store build
+./gradlew assembleGithubRelease     # GitHub build
+./gradlew testGalaxyDebugUnitTest   # parser and FLV tests
 ```
 
-Every push runs `.github/workflows/android.yml`, which builds both APKs, runs the unit tests, then installs the app on an emulator, walks through every screen and saves screenshots. Pushing a tag like `v0.1.0` attaches the APK to a GitHub release.
+Every push runs `.github/workflows/android.yml`. It builds both APKs and runs the unit tests. It then installs the app on an emulator, records a creator who is LIVE at that moment, walks through every screen and saves screenshots. Pushing a tag like `v1.0.0` attaches `TLRecord.apk` to a GitHub release.
 
-### Signing with your own key
+### Publishing on Galaxy Store
 
-Without extra setup the release APK is signed with a throwaway debug key, so each CI build can't update the previous install. To keep one signature, create a keystore and add these repository secrets: `TLRECORD_KEYSTORE_BASE64` (the `.jks` file, base64-encoded), `TLRECORD_KEYSTORE_PASSWORD`, `TLRECORD_KEY_ALIAS` and `TLRECORD_KEY_PASSWORD`.
+See [docs/GALAXY_STORE.md](docs/GALAXY_STORE.md) for the step-by-step guide. The listing text, icon and screenshots are in [store/galaxy](store/galaxy), and the privacy policy is at [docs/privacy-policy.md](docs/privacy-policy.md).
+
+### Signing
+
+Release builds are signed with the key in the repository secrets `TLRECORD_KEYSTORE_BASE64`, `TLRECORD_KEYSTORE_PASSWORD`, `TLRECORD_KEY_ALIAS` and `TLRECORD_KEY_PASSWORD`. Without them CI falls back to a throwaway debug key, which Galaxy Store won't accept for updates.
 
 ## Limits
 
 - TikTok changes its web endpoints from time to time. If lookups start failing for every creator, the parsers in `tiktok/TikTokParsers.kt` are the place to update.
-- Android may still stop background work on some manufacturers' builds; see the battery note above.
+- Android may still stop background work on some manufacturers' builds; see the battery note above. On Samsung phones, also remove TLRecord from **Settings → Battery → Background usage limits → Sleeping apps**.
 - Some LIVEs are only offered in H.265. Those stay as FLV and may need a player like VLC.
 
 ## Responsible use
