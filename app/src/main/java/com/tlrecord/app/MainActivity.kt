@@ -2,17 +2,21 @@ package com.tlrecord.app
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import com.tlrecord.app.record.RecorderService
 import com.tlrecord.app.ui.AppRoot
 import com.tlrecord.app.ui.LaunchRequest
 import com.tlrecord.app.ui.theme.TLRecordTheme
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
+import java.io.File
 
 class MainActivity : ComponentActivity() {
 
@@ -22,6 +26,8 @@ class MainActivity : ComponentActivity() {
         const val EXTRA_SCREEN = "tlrecord.screen"
         /** Debug builds only: fill the app with sample data for screenshots. */
         const val EXTRA_DEMO = "tlrecord.demo"
+        /** Debug builds only: convert the FLV at this path to MP4 (used by CI). */
+        const val EXTRA_CONVERT = "tlrecord.convert"
     }
 
     private val requests = MutableStateFlow<LaunchRequest?>(null)
@@ -32,6 +38,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         if (BuildConfig.DEBUG && intent.getBooleanExtra(EXTRA_DEMO, false)) DemoData.seed(this)
+        debugConvert(intent)
         handle(intent)
 
         setContent {
@@ -48,7 +55,18 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        debugConvert(intent)
         handle(intent)
+    }
+
+    private fun debugConvert(intent: Intent?) {
+        val path = intent?.getStringExtra(EXTRA_CONVERT) ?: return
+        if (!BuildConfig.DEBUG) return
+        lifecycleScope.launch {
+            val input = File(path)
+            val duration = container.remuxer.toMp4(input, File(input.parentFile, input.nameWithoutExtension + ".mp4"))
+            Log.i("TLRecord", "convert test: ${input.name} -> ${duration ?: "failed"} ms")
+        }
     }
 
     private fun handle(intent: Intent?) {

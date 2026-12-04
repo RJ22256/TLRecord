@@ -131,7 +131,28 @@ done
 adb shell cmd uimode night yes
 start --es tlrecord.screen library; sleep 3
 if tap_text "walnut cabinet"; then shot 24-dark-player 2; check_crash "player"; fi
-adb logcat -d | grep -iE "tlrecord|haze|AndroidRuntime" | tail -300 > "$OUT/logcat-debug.txt"
+
+# Frosted top bar with content scrolled under it.
+start --es tlrecord.screen library; sleep 2
+adb shell input swipe 540 1700 540 1100 400
+shot 25-dark-library-scrolled 2
+adb shell cmd uimode night no
+start --es tlrecord.screen home; sleep 2
+adb shell input swipe 540 1700 540 1000 400
+shot 26-light-home-scrolled 2
+
+# FLV -> MP4 conversion on a real device, with B-frames and AAC like TikTok sends.
+adb push app/src/test/resources/sample.flv $DIR/convert_test.flv > /dev/null
+start --es tlrecord.convert /storage/emulated/0/Android/data/$PKG/files/Movies/TLRecord/convert_test.flv
+sleep 8
+if adb shell ls $DIR/ | grep -q "convert_test.mp4"; then
+  log "ok: FLV converted to MP4"
+  adb pull $DIR/convert_test.mp4 "$OUT/convert_test.mp4" > /dev/null
+else
+  log "FLV conversion produced no MP4"
+  FAIL=1
+fi
+adb logcat -d | grep -iE "tlrecord|haze|AndroidRuntime|MPEG4Writer|MediaMuxer" | tail -300 > "$OUT/logcat-debug.txt"
 
 log "done (fail=$FAIL)"
 exit $FAIL

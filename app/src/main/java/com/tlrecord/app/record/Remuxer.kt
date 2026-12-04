@@ -26,8 +26,18 @@ import kotlin.coroutines.resume
 @OptIn(UnstableApi::class)
 class Remuxer(private val context: Context) {
 
-    /** Returns the duration in ms on success, or null if the file couldn't be converted. */
-    suspend fun toMp4(input: File, output: File): Long? = withContext(Dispatchers.Main) {
+    /**
+     * Returns the duration in ms on success, or null if the file couldn't be converted.
+     * Tries TLRecord's own FLV remuxer first and falls back to Media3 Transformer.
+     */
+    suspend fun toMp4(input: File, output: File): Long? {
+        if (input.extension.equals("flv", ignoreCase = true)) {
+            withContext(Dispatchers.IO) { FlvToMp4.convert(input, output) }?.let { return it }
+        }
+        return transform(input, output)
+    }
+
+    private suspend fun transform(input: File, output: File): Long? = withContext(Dispatchers.Main) {
         output.delete()
         suspendCancellableCoroutine { cont ->
             val transformer = Transformer.Builder(context)

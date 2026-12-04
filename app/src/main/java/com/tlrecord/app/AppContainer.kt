@@ -45,13 +45,15 @@ class AppContainer(private val context: Context) {
             return File(base, "TLRecord").apply { mkdirs() }
         }
 
+    val remuxer = Remuxer(context)
+
     val recorder = LiveRecorder(
         store = store,
         tiktok = tiktok,
         streamHttp = streamHttp,
         links = VideoLinks(streamHttp),
         directory = { recordingsDir },
-        remuxer = Remuxer(context),
+        remuxer = remuxer,
         scope = scope,
     )
 

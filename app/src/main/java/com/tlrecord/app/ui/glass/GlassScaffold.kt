@@ -26,10 +26,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -65,13 +67,16 @@ fun GlassScaffold(
     val haze = remember { HazeState() }
     val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + GlassTopBarHeight
     val bottom = LocalBottomBarSpace.current
-    Box(modifier.fillMaxSize()) {
-        Box(Modifier.fillMaxSize().hazeSource(haze)) {
-            GlassBackdrop()
-            content(PaddingValues(top = top, bottom = bottom))
+    // Material's Scaffold normally sets the text colour; this replaces it.
+    CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onBackground) {
+        Box(modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxSize().hazeSource(haze)) {
+                GlassBackdrop()
+                content(PaddingValues(top = top, bottom = bottom))
+            }
+            GlassTopBar(haze, scrolled, title, navigationIcon, actions)
+            overlay()
         }
-        GlassTopBar(haze, scrolled, title, navigationIcon, actions)
-        overlay()
     }
 }
 
