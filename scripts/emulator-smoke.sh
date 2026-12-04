@@ -67,10 +67,42 @@ adb shell am start -a android.intent.action.SEND -t text/plain \
 shot 04-release-add-lookup 10
 check_crash "add creator lookup"
 if tap_text "Add to watchlist" || tap_text "anyway"; then
+  sleep 2
+  start --es tlrecord.screen home
   shot 05-release-home-watching 15
   check_crash "added creator, monitor running"
   start --es com.tlrecord.OPEN_PROFILE tiktok; shot 06-release-profile 4
   check_crash "profile screen"
+fi
+
+# End to end: CI's probe found someone LIVE right now. Add them and let auto-record do its job.
+if [ -s "$OUT/live-user.txt" ]; then
+  LU=$(cat "$OUT/live-user.txt")
+  log "e2e: @$LU was LIVE during the probe"
+  adb shell am start -a android.intent.action.SEND -t text/plain \
+    --es android.intent.extra.TEXT "https://www.tiktok.com/@$LU" -n "$ACT" > /dev/null
+  sleep 10
+  shot 07-e2e-add 0
+  if tap_text "Add to watchlist"; then
+    sleep 2
+    start --es tlrecord.screen home
+    shot 08-e2e-home-recording 45
+    start --es com.tlrecord.OPEN_PROFILE "$LU"
+    shot 09-e2e-profile 4
+    tap_text "Stop recording" && log "e2e: stopped recording"
+    sleep 25
+    start --es tlrecord.screen library
+    shot 10-e2e-library 4
+    adb shell ls -la /sdcard/Android/data/$PKG/files/Movies/TLRecord/ >> "$RESULT" 2>&1
+    if adb shell ls /sdcard/Android/data/$PKG/files/Movies/TLRecord/ | grep -q "^${LU}_.*\.mp4"; then
+      log "e2e ok: recorded and converted @$LU to MP4"
+    elif adb shell ls /sdcard/Android/data/$PKG/files/Movies/TLRecord/ | grep -q "^${LU}_"; then
+      log "e2e partial: recorded @$LU but no MP4 yet"
+    else
+      log "e2e: nothing recorded for @$LU (they may have ended)"
+    fi
+  fi
+  check_crash "e2e recording"
 fi
 adb logcat -d -s TLRecord:V AndroidRuntime:E > "$OUT/logcat-release.txt"
 
@@ -89,16 +121,16 @@ for mode in light dark; do
   if [ $mode = dark ]; then adb shell cmd uimode night yes; else adb shell cmd uimode night no; fi
   adb shell am force-stop $PKG
   adb shell am start -W -n "$ACT" --ez tlrecord.demo true > /dev/null
-  shot 10-$mode-home 5
-  start --es tlrecord.screen library; shot 11-$mode-library 5
-  start --es com.tlrecord.OPEN_PROFILE nightdrive.fm; shot 12-$mode-profile 4
+  shot 20-$mode-home 5
+  start --es tlrecord.screen library; shot 21-$mode-library 5
+  start --es com.tlrecord.OPEN_PROFILE nightdrive.fm; shot 22-$mode-profile 4
   adb shell input keyevent KEYCODE_BACK
-  start --es tlrecord.screen settings; shot 13-$mode-settings 3
+  start --es tlrecord.screen settings; shot 23-$mode-settings 3
   check_crash "demo screens ($mode)"
 done
 adb shell cmd uimode night yes
 start --es tlrecord.screen library; sleep 3
-if tap_text "walnut cabinet"; then shot 14-dark-player 5; check_crash "player"; fi
+if tap_text "walnut cabinet"; then shot 24-dark-player 5; check_crash "player"; fi
 adb logcat -d -s TLRecord:V AndroidRuntime:E > "$OUT/logcat-debug.txt"
 
 log "done (fail=$FAIL)"
