@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import androidx.annotation.OptIn
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
@@ -41,6 +42,7 @@ class Remuxer(private val context: Context) {
                         exportResult: ExportResult,
                         exportException: ExportException,
                     ) {
+                        Log.w("TLRecord", "MP4 conversion failed for ${input.name}: ${exportException.errorCodeName}", exportException)
                         if (cont.isActive) cont.resume(null)
                     }
                 })
@@ -48,6 +50,7 @@ class Remuxer(private val context: Context) {
             try {
                 transformer.start(MediaItem.fromUri(Uri.fromFile(input)), output.absolutePath)
             } catch (e: Exception) {
+                Log.w("TLRecord", "MP4 conversion couldn't start for ${input.name}", e)
                 if (cont.isActive) cont.resume(null)
                 return@suspendCancellableCoroutine
             }

@@ -13,13 +13,13 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
@@ -37,19 +37,15 @@ import androidx.compose.material.icons.rounded.VpnKey
 import androidx.compose.material.icons.rounded.WifiTethering
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -73,6 +69,9 @@ import com.tlrecord.app.record.RecorderService
 import com.tlrecord.app.ui.LocalSnackbar
 import com.tlrecord.app.ui.components.BrandMark
 import com.tlrecord.app.ui.components.IconTile
+import com.tlrecord.app.ui.glass.GlassFilterChip
+import com.tlrecord.app.ui.glass.GlassScaffold
+import com.tlrecord.app.ui.glass.glassCard
 import com.tlrecord.app.ui.rememberNotificationPermission
 import com.tlrecord.app.ui.theme.Brand
 import com.tlrecord.app.util.Format
@@ -104,18 +103,14 @@ fun SettingsScreen() {
         )
     }
 
-    Scaffold(
-        contentWindowInsets = WindowInsets(0),
-        topBar = {
-            TopAppBar(
-                title = { Text("Settings", style = MaterialTheme.typography.headlineSmall) },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
-            )
-        },
-    ) { padding ->
+    val listState = rememberLazyListState()
+    val scrolled by remember { derivedStateOf { listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 8 } }
+
+    GlassScaffold(title = { Text("Settings") }, scrolled = scrolled) { padding ->
         LazyColumn(
             Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = padding.calculateTopPadding(), bottom = 32.dp),
+            state = listState,
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = padding.calculateTopPadding() + 4.dp, bottom = padding.calculateBottomPadding()),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             item {
@@ -140,10 +135,10 @@ fun SettingsScreen() {
                         body = "Shorter catches the start of a LIVE; longer saves battery",
                     ) {
                         intervals.forEach { seconds ->
-                            FilterChip(
+                            GlassFilterChip(
                                 selected = settings.pollSeconds == seconds,
                                 onClick = { store.updateSettings { it.copy(pollSeconds = seconds) } },
-                                label = { Text(Notifications.formatInterval(seconds)) },
+                                label = Notifications.formatInterval(seconds),
                             )
                         }
                     }
@@ -170,10 +165,10 @@ fun SettingsScreen() {
                         body = settings.quality.detail,
                     ) {
                         Quality.entries.forEach { q ->
-                            FilterChip(
+                            GlassFilterChip(
                                 selected = settings.quality == q,
                                 onClick = { store.updateSettings { it.copy(quality = q) } },
-                                label = { Text(q.label) },
+                                label = q.label,
                             )
                         }
                     }
@@ -200,10 +195,10 @@ fun SettingsScreen() {
                 Group("Appearance") {
                     ChoiceRow(icon = Icons.Rounded.Palette, tint = scheme.secondary, title = "Theme", body = null) {
                         ThemeMode.entries.forEach { mode ->
-                            FilterChip(
+                            GlassFilterChip(
                                 selected = settings.theme == mode,
                                 onClick = { store.updateSettings { it.copy(theme = mode) } },
-                                label = { Text(mode.label) },
+                                label = mode.label,
                             )
                         }
                     }
@@ -300,14 +295,12 @@ private fun Group(title: String, content: @Composable () -> Unit) {
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(start = 8.dp, bottom = 8.dp),
         )
-        Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerLow) {
-            Column { content() }
-        }
+        Column(Modifier.fillMaxWidth().glassCard(MaterialTheme.shapes.large)) { content() }
     }
 }
 
 @Composable
-private fun Divider() = HorizontalDivider(Modifier.padding(start = 70.dp), color = MaterialTheme.colorScheme.outlineVariant)
+private fun Divider() = HorizontalDivider(Modifier.padding(start = 70.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.07f))
 
 @Composable
 private fun RowText(title: String, body: String?, modifier: Modifier) {
@@ -374,7 +367,7 @@ private fun ChoiceRow(icon: ImageVector, tint: Color, title: String, body: Strin
         FlowRow(
             Modifier.padding(start = 54.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(0.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) { chips() }
     }
 }

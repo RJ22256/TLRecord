@@ -3,7 +3,6 @@
 package com.tlrecord.app.ui.home
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,7 +10,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -20,29 +18,26 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.PersonAdd
 import androidx.compose.material.icons.rounded.RadioButtonChecked
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.WifiTethering
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -72,6 +67,9 @@ import com.tlrecord.app.ui.components.LiveBadge
 import com.tlrecord.app.ui.components.PulsingDot
 import com.tlrecord.app.ui.components.SectionHeader
 import com.tlrecord.app.ui.components.gradientFor
+import com.tlrecord.app.ui.glass.GlassScaffold
+import com.tlrecord.app.ui.glass.glassCard
+import com.tlrecord.app.ui.glass.glassEdge
 import com.tlrecord.app.ui.rememberNotificationPermission
 import com.tlrecord.app.ui.theme.Brand
 import com.tlrecord.app.ui.theme.LocalExtraColors
@@ -100,35 +98,23 @@ fun HomeScreen(onOpenProfile: (String) -> Unit, onAddCreator: () -> Unit) {
     val liveNow = profiles.filter { live[it.username]?.isLive == true || activeByUser.containsKey(it.username) }
     val saved = state.recordings.count { it.state == RecordingState.READY }
 
-    Scaffold(
-        contentWindowInsets = WindowInsets(0),
-        topBar = {
-            TopAppBar(
-                title = {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        BrandMark(26.dp)
-                        Spacer(Modifier.width(10.dp))
-                        Text("TLRecord", style = MaterialTheme.typography.headlineSmall)
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
-            )
-        },
-        floatingActionButton = {
-            if (profiles.isNotEmpty()) {
-                ExtendedFloatingActionButton(
-                    onClick = onAddCreator,
-                    icon = { Icon(Icons.Rounded.PersonAdd, null) },
-                    text = { Text("Add creator") },
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary,
-                )
+    val listState = rememberLazyListState()
+    val scrolled by remember { derivedStateOf { listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 8 } }
+
+    GlassScaffold(
+        title = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                BrandMark(26.dp)
+                Spacer(Modifier.width(10.dp))
+                Text("TLRecord")
             }
         },
+        scrolled = scrolled,
     ) { padding ->
         LazyColumn(
             Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = 104.dp),
+            state = listState,
+            contentPadding = PaddingValues(top = padding.calculateTopPadding() + 4.dp, bottom = padding.calculateBottomPadding()),
         ) {
             item {
                 MonitorCard(
@@ -205,18 +191,16 @@ private fun MonitorCard(
 ) {
     val scheme = MaterialTheme.colorScheme
     val background = if (monitoring) {
-        Brush.linearGradient(listOf(scheme.primary.copy(alpha = 0.20f), scheme.secondary.copy(alpha = 0.16f)))
+        Brush.linearGradient(listOf(scheme.primary.copy(alpha = 0.14f), scheme.secondary.copy(alpha = 0.12f)))
     } else {
-        Brush.linearGradient(listOf(scheme.surfaceContainer, scheme.surfaceContainer))
+        Brush.linearGradient(listOf(Color.Transparent, Color.Transparent))
     }
     Box(
         Modifier
             .padding(horizontal = 16.dp, vertical = 4.dp)
             .fillMaxWidth()
-            .clip(MaterialTheme.shapes.large)
-            .background(scheme.surfaceContainerLow)
+            .glassCard(MaterialTheme.shapes.large, strong = true)
             .background(background)
-            .border(1.dp, scheme.outlineVariant, MaterialTheme.shapes.large)
             .padding(18.dp),
     ) {
         Column {
@@ -307,6 +291,7 @@ private fun LiveCard(
             }
         }
         Box(Modifier.fillMaxSize().background(LocalExtraColors.current.scrim))
+        Box(Modifier.fillMaxSize().glassEdge(MaterialTheme.shapes.medium))
         Row(
             Modifier.padding(10.dp).fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -357,13 +342,12 @@ private fun ProfileRow(
 ) {
     val scheme = MaterialTheme.colorScheme
     val isLive = status?.isLive == true || recording != null
-    Surface(
-        modifier = Modifier
+    Box(
+        Modifier
             .padding(horizontal = 16.dp, vertical = 5.dp)
-            .fillMaxWidth(),
-        shape = MaterialTheme.shapes.medium,
-        color = scheme.surfaceContainerLow,
-        onClick = onClick,
+            .fillMaxWidth()
+            .glassCard(MaterialTheme.shapes.medium)
+            .clickable(onClick = onClick),
     ) {
         Row(Modifier.padding(start = 14.dp, top = 12.dp, bottom = 12.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Avatar(profile.avatarUrl, profile.displayName, 50.dp, live = isLive)

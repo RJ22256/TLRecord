@@ -13,7 +13,7 @@
 - **MP4 conversion.** LIVEs arrive as FLV. TLRecord copies them into MP4 afterwards (no re-encoding, so it's quick and lossless) so they play everywhere.
 - **Past recordings you're allowed to keep.** See [below](#past-lives).
 - **LIVE alerts.** Get notified when a creator goes LIVE, with a one-tap Record button if auto-record is off for them.
-- **Designed for Android 10–15.** Material 3, light and dark themes, edge-to-edge layout, Inter typeface and adaptive/themed app icon.
+- **Liquid-glass design.** A floating frosted tab bar whose selection lens glides and stretches between tabs, frosted top bars that blur the list scrolling beneath them, glass cards over a soft brand glow, and smoked-glass player controls. Light and dark themes, Inter typeface, adaptive/themed icon. Live blur needs Android 12+; Android 10–11 get a solid frosted tint instead.
 
 ## Past LIVEs
 
@@ -42,7 +42,7 @@ For reliable background recording, open **Settings → Battery optimisation** an
 - `record/RecorderService` is a foreground service that runs only while watching or recording. It shows a persistent notification and holds a partial wake lock so checks keep happening with the screen off.
 - `record/LiveRecorder` streams the FLV straight to disk, starts a new part if the connection drops mid-LIVE, and hands finished parts to `Remuxer` (Media3 Transformer) for MP4 conversion.
 - `data/Store` keeps the watchlist, library and settings in a small JSON file.
-- `ui/` is Jetpack Compose with Material 3.
+- `ui/` is Jetpack Compose with Material 3. `ui/glass/` holds the glass system: live backdrop blur via [Haze](https://github.com/chrisbanes/haze), lit edges, the floating tab bar and the frosted scaffold every screen uses.
 
 Recordings are saved in the app's own folder (`Android/data/com.tlrecord.app/files/Movies/TLRecord`) until you save them to your gallery.
 

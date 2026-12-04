@@ -7,7 +7,15 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
@@ -15,21 +23,15 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.VideoLibrary
 import androidx.compose.material.icons.outlined.WifiTethering
+import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.PersonAdd
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.VideoLibrary
 import androidx.compose.material.icons.rounded.WifiTethering
-import androidx.compose.material3.Badge
-import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -40,7 +42,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
@@ -56,6 +60,12 @@ import com.tlrecord.app.data.RecordingSource
 import com.tlrecord.app.data.RecordingState
 import com.tlrecord.app.record.RecorderService
 import com.tlrecord.app.tiktok.TikTokParsers
+import com.tlrecord.app.ui.glass.GlassAction
+import com.tlrecord.app.ui.glass.GlassNavBar
+import com.tlrecord.app.ui.glass.GlassNavBarHeight
+import com.tlrecord.app.ui.glass.GlassTab
+import com.tlrecord.app.ui.glass.LocalAppHaze
+import com.tlrecord.app.ui.glass.LocalBottomBarSpace
 import com.tlrecord.app.ui.home.AddCreatorSheet
 import com.tlrecord.app.ui.home.HomeScreen
 import com.tlrecord.app.ui.library.LibraryScreen
@@ -63,6 +73,8 @@ import com.tlrecord.app.ui.library.SaveLinkDialog
 import com.tlrecord.app.ui.player.PlayerScreen
 import com.tlrecord.app.ui.profile.ProfileScreen
 import com.tlrecord.app.ui.settings.SettingsScreen
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
@@ -136,41 +148,27 @@ fun AppRoot(requests: StateFlow<LaunchRequest?>, onRequestHandled: () -> Unit) {
         if (request != null) onRequestHandled()
     }
 
-    CompositionLocalProvider(LocalSnackbar provides snackbar) {
-        Scaffold(
-            snackbarHost = { SnackbarHost(snackbar) },
-            contentWindowInsets = WindowInsets(0),
-            bottomBar = {
-                if (Tab.entries.any { it.route == route }) {
-                    NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
-                        Tab.entries.forEach { tab ->
-                            val selected = route == tab.route
-                            NavigationBarItem(
-                                selected = selected,
-                                onClick = { nav.openTab(tab.route) },
-                                icon = {
-                                    BadgedBox(badge = {
-                                        if (tab == Tab.Watching && recordingNow > 0) Badge { Text("$recordingNow") }
-                                    }) {
-                                        Icon(if (selected) tab.selectedIcon else tab.icon, contentDescription = null)
-                                    }
-                                },
-                                label = { Text(tab.label) },
-                                colors = NavigationBarItemDefaults.colors(
-                                    indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f),
-                                    selectedIconColor = MaterialTheme.colorScheme.primary,
-                                    selectedTextColor = MaterialTheme.colorScheme.onSurface,
-                                ),
-                            )
-                        }
-                    }
-                }
-            },
-        ) { padding ->
+    val appHaze = remember { HazeState() }
+    val showBar = Tab.entries.any { it.route == route }
+    val navInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val bottomSpace = if (showBar) navInset + GlassNavBarHeight + 28.dp else navInset + 16.dp
+    val selectedTab = Tab.entries.indexOfFirst { it.route == route }.coerceAtLeast(0)
+    val action = when (route) {
+        Tab.Watching.route -> GlassAction(Icons.Rounded.PersonAdd, "Add creator") { addSheetPrefill = "" }
+        Tab.Library.route -> GlassAction(Icons.Rounded.Link, "Save from a link") { linkDialogPrefill = "" }
+        else -> null
+    }
+
+    CompositionLocalProvider(
+        LocalSnackbar provides snackbar,
+        LocalAppHaze provides appHaze,
+        LocalBottomBarSpace provides bottomSpace,
+    ) {
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
             NavHost(
                 navController = nav,
                 startDestination = Tab.Watching.route,
-                modifier = Modifier.padding(bottom = padding.calculateBottomPadding()),
+                modifier = Modifier.fillMaxSize().hazeSource(appHaze),
                 enterTransition = { fadeIn() },
                 exitTransition = { fadeOut() },
             ) {
@@ -198,6 +196,30 @@ fun AppRoot(requests: StateFlow<LaunchRequest?>, onRequestHandled: () -> Unit) {
                     PlayerScreen(recordingId = entry.arguments?.getString("id").orEmpty(), onBack = { nav.popBackStack() })
                 }
             }
+
+            AnimatedVisibility(
+                visible = showBar,
+                enter = slideInVertically { it } + fadeIn(),
+                exit = slideOutVertically { it } + fadeOut(),
+                modifier = Modifier.align(Alignment.BottomCenter),
+            ) {
+                GlassNavBar(
+                    tabs = Tab.entries.map { tab ->
+                        GlassTab(tab.label, tab.icon, tab.selectedIcon, showDot = tab == Tab.Watching && recordingNow > 0)
+                    },
+                    selected = selectedTab,
+                    onSelect = { nav.openTab(Tab.entries[it].route) },
+                    haze = appHaze,
+                    action = action,
+                )
+            }
+
+            SnackbarHost(
+                snackbar,
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = bottomSpace - 12.dp),
+            )
         }
 
         addSheetPrefill?.let { prefill ->

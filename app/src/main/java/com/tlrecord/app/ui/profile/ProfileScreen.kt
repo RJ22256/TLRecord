@@ -9,17 +9,17 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -36,17 +36,12 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -65,6 +60,9 @@ import com.tlrecord.app.record.RecorderService
 import com.tlrecord.app.ui.components.Avatar
 import com.tlrecord.app.ui.components.GlassChip
 import com.tlrecord.app.ui.components.IconTile
+import com.tlrecord.app.ui.glass.GlassIconButton
+import com.tlrecord.app.ui.glass.GlassScaffold
+import com.tlrecord.app.ui.glass.glassCard
 import com.tlrecord.app.ui.components.LiveBadge
 import com.tlrecord.app.ui.components.SectionHeader
 import com.tlrecord.app.ui.library.RecordingCard
@@ -112,38 +110,36 @@ fun ProfileScreen(username: String, onBack: () -> Unit, onPlay: (Recording) -> U
         )
     }
 
-    Scaffold(
-        contentWindowInsets = WindowInsets(0),
-        topBar = {
-            TopAppBar(
-                title = {},
-                navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back") }
-                },
-                actions = {
-                    if (profile != null) {
-                        IconButton(onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, "More") }
-                        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                            DropdownMenuItem(
-                                text = { Text("Remove from watchlist") },
-                                leadingIcon = { Icon(Icons.Rounded.RemoveCircleOutline, null) },
-                                onClick = {
-                                    menu = false
-                                    confirmRemove = true
-                                },
-                            )
-                        }
+    val gridState = rememberLazyGridState()
+    val scrolled by remember { derivedStateOf { gridState.firstVisibleItemIndex > 0 || gridState.firstVisibleItemScrollOffset > 8 } }
+
+    GlassScaffold(
+        title = {},
+        scrolled = scrolled,
+        navigationIcon = { GlassIconButton(Icons.AutoMirrored.Rounded.ArrowBack, "Back", onBack) },
+        actions = {
+            if (profile != null) {
+                Box {
+                    GlassIconButton(Icons.Rounded.MoreVert, "More", { menu = true })
+                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                        DropdownMenuItem(
+                            text = { Text("Remove from watchlist") },
+                            leadingIcon = { Icon(Icons.Rounded.RemoveCircleOutline, null) },
+                            onClick = {
+                                menu = false
+                                confirmRemove = true
+                            },
+                        )
                     }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
-            )
+                }
+            }
         },
     ) { padding ->
-        val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
         LazyVerticalGrid(
             columns = GridCells.Adaptive(160.dp),
+            state = gridState,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = padding.calculateTopPadding(), bottom = bottom + 24.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding()),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -201,7 +197,7 @@ fun ProfileScreen(username: String, onBack: () -> Unit, onPlay: (Recording) -> U
                                 Text("Record now")
                             }
                         }
-                        OutlinedButton(
+                        TextButton(
                             onClick = {
                                 runCatching {
                                     context.startActivity(
@@ -209,7 +205,7 @@ fun ProfileScreen(username: String, onBack: () -> Unit, onPlay: (Recording) -> U
                                     )
                                 }
                             },
-                            modifier = Modifier.weight(1f).height(50.dp),
+                            modifier = Modifier.weight(1f).height(50.dp).glassCard(CircleShape),
                         ) {
                             Icon(Icons.AutoMirrored.Rounded.OpenInNew, null)
                             Spacer(Modifier.width(8.dp))
@@ -218,7 +214,7 @@ fun ProfileScreen(username: String, onBack: () -> Unit, onPlay: (Recording) -> U
                     }
                     if (profile != null) {
                         Spacer(Modifier.height(14.dp))
-                        Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                        Box(Modifier.glassCard(MaterialTheme.shapes.medium)) {
                             Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                                 IconTile(Icons.Rounded.FiberManualRecord, Brand.Rec)
                                 Spacer(Modifier.width(14.dp))
@@ -239,7 +235,7 @@ fun ProfileScreen(username: String, onBack: () -> Unit, onPlay: (Recording) -> U
                     }
                     status?.error?.let { message ->
                         Spacer(Modifier.height(10.dp))
-                        Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                        Box(Modifier.glassCard(MaterialTheme.shapes.medium)) {
                             Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                                 IconTile(Icons.Rounded.Info, MaterialTheme.colorScheme.secondary)
                                 Spacer(Modifier.width(14.dp))

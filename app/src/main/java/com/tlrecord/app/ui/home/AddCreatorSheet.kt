@@ -3,6 +3,7 @@
 package com.tlrecord.app.ui.home
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -28,7 +29,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -42,6 +42,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalClipboardManager
@@ -57,6 +58,7 @@ import com.tlrecord.app.tiktok.TikTokParsers
 import com.tlrecord.app.tiktok.UserRoom
 import com.tlrecord.app.ui.components.Avatar
 import com.tlrecord.app.ui.components.LiveBadge
+import com.tlrecord.app.ui.glass.glassCard
 import com.tlrecord.app.ui.rememberNotificationPermission
 import kotlinx.coroutines.launch
 
@@ -118,7 +120,8 @@ fun AddCreatorSheet(prefill: String, onDismiss: () -> Unit, onAdded: (String) ->
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f),
+        scrimColor = Color.Black.copy(alpha = 0.35f),
     ) {
         Column(
             Modifier
@@ -177,7 +180,7 @@ fun AddCreatorSheet(prefill: String, onDismiss: () -> Unit, onAdded: (String) ->
 
                 is Lookup.Found -> {
                     val room = l.room
-                    Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+                    Box(Modifier.glassCard(MaterialTheme.shapes.medium, strong = true)) {
                         Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                             Avatar(room.avatarUrl, room.nickname.ifBlank { room.username }, 52.dp, live = room.isLive)
                             Spacer(Modifier.width(14.dp))

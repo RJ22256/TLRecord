@@ -35,7 +35,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -68,6 +67,7 @@ import com.tlrecord.app.ui.components.Avatar
 import com.tlrecord.app.ui.components.GlassChip
 import com.tlrecord.app.ui.components.LiveBadge
 import com.tlrecord.app.ui.components.gradientFor
+import com.tlrecord.app.ui.glass.glassCard
 import com.tlrecord.app.ui.theme.BadgeText
 import com.tlrecord.app.ui.theme.LocalExtraColors
 import com.tlrecord.app.util.Format
@@ -93,12 +93,7 @@ fun RecordingCard(
         }
     }
     val inProgress = recording.state == RecordingState.RECORDING
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        tonalElevation = 0.dp,
-    ) {
+    Box(modifier.fillMaxWidth().glassCard(MaterialTheme.shapes.medium)) {
         Column(Modifier.clickable { onAction(recording, RecordingAction.PLAY) }) {
             Box(
                 Modifier

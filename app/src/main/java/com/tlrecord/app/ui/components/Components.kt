@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import com.tlrecord.app.ui.glass.glassCard
 import com.tlrecord.app.ui.theme.BadgeText
 import com.tlrecord.app.ui.theme.Brand
 import kotlin.math.abs
@@ -165,10 +166,13 @@ fun LiveBadge(text: String = "LIVE", modifier: Modifier = Modifier) {
 /** Translucent pill for use on top of images. */
 @Composable
 fun GlassChip(text: String, modifier: Modifier = Modifier, icon: ImageVector? = null) {
+    val shape = RoundedCornerShape(7.dp)
     Row(
         modifier
-            .clip(RoundedCornerShape(6.dp))
-            .background(Color.Black.copy(alpha = 0.55f))
+            .clip(shape)
+            .background(Color.Black.copy(alpha = 0.42f))
+            .background(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.16f), Color.Transparent)))
+            .border(0.75.dp, Color.White.copy(alpha = 0.22f), shape)
             .padding(horizontal = 7.dp, vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -230,16 +234,15 @@ fun EmptyState(
         Box(
             Modifier
                 .size(88.dp)
-                .clip(CircleShape)
+                .glassCard(CircleShape, strong = true)
                 .background(
                     Brush.linearGradient(
                         listOf(
-                            MaterialTheme.colorScheme.primary.copy(alpha = 0.18f),
-                            MaterialTheme.colorScheme.secondary.copy(alpha = 0.18f),
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
+                            MaterialTheme.colorScheme.secondary.copy(alpha = 0.14f),
                         ),
                     ),
-                )
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape),
+                ),
             contentAlignment = Alignment.Center,
         ) {
             Icon(icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(38.dp))

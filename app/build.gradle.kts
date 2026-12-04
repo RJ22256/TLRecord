@@ -89,6 +89,7 @@ dependencies {
     implementation(libs.androidx.media3.transformer)
 
     implementation(libs.okhttp)
+    implementation(libs.haze)
     implementation(libs.coil.compose)
     implementation(libs.coil.video)
     implementation(libs.kotlinx.coroutines.android)

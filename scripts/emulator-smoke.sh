@@ -104,7 +104,7 @@ if [ -s "$OUT/live-user.txt" ]; then
   fi
   check_crash "e2e recording"
 fi
-adb logcat -d -s TLRecord:V AndroidRuntime:E > "$OUT/logcat-release.txt"
+adb logcat -d | grep -iE "tlrecord|transformer|media3|exoplayer|muxer|AndroidRuntime" | tail -400 > "$OUT/logcat-release.txt"
 
 # --- 2. Debug build with sample data, for design screenshots ---
 adb install -r "$DBG" > /dev/null || { log "FAILED to install debug APK"; exit 1; }
@@ -130,8 +130,8 @@ for mode in light dark; do
 done
 adb shell cmd uimode night yes
 start --es tlrecord.screen library; sleep 3
-if tap_text "walnut cabinet"; then shot 24-dark-player 5; check_crash "player"; fi
-adb logcat -d -s TLRecord:V AndroidRuntime:E > "$OUT/logcat-debug.txt"
+if tap_text "walnut cabinet"; then shot 24-dark-player 2; check_crash "player"; fi
+adb logcat -d | grep -iE "tlrecord|haze|AndroidRuntime" | tail -300 > "$OUT/logcat-debug.txt"
 
 log "done (fail=$FAIL)"
 exit $FAIL
