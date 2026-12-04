@@ -133,6 +133,7 @@ start --es tlrecord.screen library; sleep 3
 if tap_text "walnut cabinet"; then shot 24-dark-player 2; check_crash "player"; fi
 
 # Frosted top bar with content scrolled under it.
+adb shell input keyevent KEYCODE_BACK; sleep 1
 start --es tlrecord.screen library; sleep 2
 adb shell input swipe 540 1700 540 1100 400
 shot 25-dark-library-scrolled 2

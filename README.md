@@ -2,7 +2,9 @@
 
 **Never miss a TikTok LIVE.** TLRecord is an Android app that watches the creators you choose and records their LIVE streams to your phone the moment they go on air, so you can rewatch them later. It's a self-hosted take on apps like TKRec: everything runs on your own device, with no account, no server and no subscription.
 
-<!-- screenshots -->
+![TLRecord screens: Watching, Library, a creator page and the player](docs/screenshots.png)
+
+<sub>Screens captured by CI on an Android 14 emulator, with sample data.</sub>
 
 ## Features
 
@@ -10,7 +12,7 @@
 - **Automatic recording.** With watching switched on, TLRecord checks your watchlist on a schedule you pick (30 s to 10 min) and starts recording as soon as someone goes LIVE. If the stream drops while they're still live, it reconnects and keeps going.
 - **Record now.** Start or stop a recording by hand from any creator's page or from the notification.
 - **Library.** Every recording with its cover, length and size. Play it in the built-in player, save it to your gallery, share it or open it in another app.
-- **MP4 conversion.** LIVEs arrive as FLV. TLRecord copies them into MP4 afterwards (no re-encoding, so it's quick and lossless) so they play everywhere.
+- **MP4 conversion.** LIVEs arrive as FLV. TLRecord rewrites them into MP4 afterwards with its own FLV parser and Android's MediaMuxer (no re-encoding, so it's quick and lossless) so they play everywhere.
 - **Past recordings you're allowed to keep.** See [below](#past-lives).
 - **LIVE alerts.** Get notified when a creator goes LIVE, with a one-tap Record button if auto-record is off for them.
 - **Liquid-glass design.** A floating frosted tab bar whose selection lens glides and stretches between tabs, frosted top bars that blur the list scrolling beneath them, glass cards over a soft brand glow, and smoked-glass player controls. Light and dark themes, Inter typeface, adaptive/themed icon. Live blur needs Android 12+; Android 10–11 get a solid frosted tint instead.
@@ -40,7 +42,7 @@ For reliable background recording, open **Settings → Battery optimisation** an
 
 - `tiktok/` reads the same public endpoints tiktok.com uses to show a LIVE: the creator's room, whether it's on air, and its stream addresses. It prefers H.264 streams so recordings can become MP4s.
 - `record/RecorderService` is a foreground service that runs only while watching or recording. It shows a persistent notification and holds a partial wake lock so checks keep happening with the screen off.
-- `record/LiveRecorder` streams the FLV straight to disk, starts a new part if the connection drops mid-LIVE, and hands finished parts to `Remuxer` (Media3 Transformer) for MP4 conversion.
+- `record/LiveRecorder` streams the FLV straight to disk, starts a new part if the connection drops mid-LIVE, and hands finished parts to `FlvToMp4` for MP4 conversion (Media3 Transformer is the fallback).
 - `data/Store` keeps the watchlist, library and settings in a small JSON file.
 - `ui/` is Jetpack Compose with Material 3. `ui/glass/` holds the glass system: live backdrop blur via [Haze](https://github.com/chrisbanes/haze), lit edges, the floating tab bar and the frosted scaffold every screen uses.
 

@@ -93,8 +93,11 @@ object FlvToMp4 {
                             val us = (tag.timestampMs - base) * 1000
                             if (us < 0 || us < lastAudioUs || d.size <= 2) return@readTags true
                             lastAudioUs = us
-                            info.set(0, d.size - 2, us, MediaCodec.BUFFER_FLAG_KEY_FRAME)
-                            muxer.writeSampleData(audioTrack, ByteBuffer.wrap(d, 2, d.size - 2).slice(), info)
+                            // MediaMuxer reads heap buffers from the start of their backing array and ignores
+                            // slices, so hand it a fresh array holding just the AAC frame.
+                            val frame = d.copyOfRange(2, d.size)
+                            info.set(0, frame.size, us, MediaCodec.BUFFER_FLAG_KEY_FRAME)
+                            muxer.writeSampleData(audioTrack, ByteBuffer.wrap(frame), info)
                             endUs = maxOf(endUs, us)
                         }
                     }
