@@ -3,7 +3,6 @@ package com.tlrecord.app.pro
 import android.app.Activity
 import android.content.Context
 import android.util.Log
-import com.samsung.android.sdk.iap.lib.helper.HelperDefine
 import com.samsung.android.sdk.iap.lib.helper.IapHelper
 import com.tlrecord.app.BuildConfig
 import com.tlrecord.app.data.Store
@@ -26,10 +25,7 @@ private class GalaxyProStore(context: Context, store: Store) : CachedProStore(st
     private val helper: IapHelper by lazy {
         IapHelper.getInstance(app).apply {
             // Debug builds use Samsung's test mode: licence testers are never charged.
-            setOperationMode(
-                if (BuildConfig.DEBUG) HelperDefine.OperationMode.OPERATION_MODE_TEST
-                else HelperDefine.OperationMode.OPERATION_MODE_PRODUCTION,
-            )
+            setMode(if (BuildConfig.DEBUG) "OPERATION_MODE_TEST" else "OPERATION_MODE_PRODUCTION")
         }
     }
 
@@ -46,7 +42,7 @@ private class GalaxyProStore(context: Context, store: Store) : CachedProStore(st
         if (!galaxyStoreInstalled()) return
         runCatching {
             helper.getProductsDetails(ITEM_ID) { error, products ->
-                if (error?.errorCode == HelperDefine.IAP_ERROR_NONE) {
+                if (error?.errorCode == IapHelper.IAP_ERROR_NONE) {
                     _price.value = products?.firstOrNull { it.itemId == ITEM_ID }?.itemPriceString
                 }
             }
@@ -61,16 +57,16 @@ private class GalaxyProStore(context: Context, store: Store) : CachedProStore(st
         val started = runCatching {
             helper.startPayment(ITEM_ID, null, null) { error, purchase ->
                 when (error?.errorCode) {
-                    HelperDefine.IAP_ERROR_NONE -> {
+                    IapHelper.IAP_ERROR_NONE -> {
                         setPro(true)
                         purchase?.purchaseId?.let { acknowledge(it) }
                         onResult(PurchaseResult.UNLOCKED)
                     }
-                    HelperDefine.IAP_ERROR_ALREADY_PURCHASED -> {
+                    IapHelper.IAP_ERROR_ALREADY_PURCHASED -> {
                         setPro(true)
                         onResult(PurchaseResult.UNLOCKED)
                     }
-                    HelperDefine.IAP_PAYMENT_IS_CANCELED -> onResult(PurchaseResult.CANCELLED)
+                    IapHelper.IAP_PAYMENT_IS_CANCELED -> onResult(PurchaseResult.CANCELLED)
                     else -> {
                         Log.w(TAG, "Pro purchase failed: ${error?.errorCode} ${error?.errorString}")
                         onResult(PurchaseResult.FAILED)
@@ -87,8 +83,8 @@ private class GalaxyProStore(context: Context, store: Store) : CachedProStore(st
             return
         }
         val started = runCatching {
-            helper.getOwnedList(HelperDefine.PRODUCT_TYPE_ALL) { error, owned ->
-                if (error?.errorCode != HelperDefine.IAP_ERROR_NONE) {
+            helper.getOwnedList(IapHelper.PRODUCT_TYPE_ALL) { error, owned ->
+                if (error?.errorCode != IapHelper.IAP_ERROR_NONE) {
                     onResult(PurchaseResult.FAILED)
                     return@getOwnedList
                 }
@@ -104,6 +100,18 @@ private class GalaxyProStore(context: Context, store: Store) : CachedProStore(st
             }
         }.onFailure { Log.w(TAG, "Couldn't restore Pro", it) }.getOrDefault(false)
         if (!started) onResult(PurchaseResult.UNAVAILABLE)
+    }
+
+    /**
+     * Sets the operation mode by name. The enum's package has moved between SDK versions,
+     * so it's looked up from the method rather than imported.
+     */
+    private fun IapHelper.setMode(name: String) {
+        runCatching {
+            val method = javaClass.methods.first { it.name == "setOperationMode" && it.parameterTypes.size == 1 }
+            val mode = method.parameterTypes[0].enumConstants?.firstOrNull { (it as Enum<*>).name == name }
+            if (mode != null) method.invoke(this, mode)
+        }.onFailure { Log.w(TAG, "Couldn't set the IAP mode", it) }
     }
 
     /** Tells Samsung the item was delivered, as required for non-consumables. */

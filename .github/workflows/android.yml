@@ -103,7 +103,10 @@ jobs:
           [ -f build.log ] && cp build.log ci-out/ || true
           [ -f build.log ] && (grep -nE "^e: |error:|FAILED|What went wrong|Could not|Exception" build.log | head -400 > ci-out/errors.txt) || true
           mkdir -p ci-out/tests && cp app/build/test-results/testGalaxyDebugUnitTest/*.xml ci-out/tests/ 2>/dev/null || true
-          ls -la app/build/outputs/apk/*/ > ci-out/apks.txt 2>/dev/null || true
+          ls -laR app/build/outputs/apk/ > ci-out/apks.txt 2>/dev/null || true
+          # Class list of the Samsung IAP SDK, handy when its API moves between versions.
+          AAR=$(find ~/.gradle/caches -name "iap-*.aar" 2>/dev/null | head -1)
+          if [ -n "$AAR" ]; then (cd /tmp && rm -rf iapx && mkdir iapx && cd iapx && unzip -q "$AAR" classes.jar && unzip -l classes.jar | grep -o "com/samsung.*class" > "$GITHUB_WORKSPACE/ci-out/samsung-iap-classes.txt") || true; fi
           echo "sha=$GITHUB_SHA job=$JOB_STATUS smoke=$SMOKE" > ci-out/summary.txt
           cd ci-out
           git init -q -b ci-output
