@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# Installs the APKs on a running emulator, walks through the app and captures screenshots.
+# Writes everything to ci-out/ so CI can publish it. Used by .github/workflows/android.yml.
+set -u
+OUT=ci-out
+SHOTS=$OUT/screens
+mkdir -p "$SHOTS"
+PKG=com.tlrecord.app
+ACT=$PKG/.MainActivity
+REL=app/build/outputs/apk/release/app-release.apk
+DBG=app/build/outputs/apk/debug/app-debug.apk
+RESULT=$OUT/smoke-result.txt
+: > "$RESULT"
+FAIL=0
+
+log() { echo "[smoke] $*"; echo "$*" >> "$RESULT"; }
+shot() { sleep "${2:-3}"; adb exec-out screencap -p > "$SHOTS/$1.png" && echo "[smoke] captured $1"; }
+start() { adb shell am start -n "$ACT" "$@" > /dev/null; }
+
+check_crash() {
+  if adb logcat -d -b crash | grep -q "$PKG"; then
+    log "CRASH during: $1"
+    adb logcat -d -b crash >> "$OUT/crash.txt"
+    adb logcat -c -b crash
+    FAIL=1
+  else
+    log "ok: $1"
+  fi
+}
+
+# Taps the first on-screen element whose text or description matches $1.
+tap_text() {
+  adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
+  adb pull /sdcard/ui.xml /tmp/ui.xml > /dev/null 2>&1
+  local xy
+  xy=$(python3 - "$1" <<'PY'
+import re, sys, xml.etree.ElementTree as ET
+want = sys.argv[1]
+for n in ET.parse("/tmp/ui.xml").iter("node"):
+    if want in (n.get("text") or "") or want in (n.get("content-desc") or ""):
+        x1, y1, x2, y2 = map(int, re.findall(r"\d+", n.get("bounds")))
+        print((x1 + x2) // 2, (y1 + y2) // 2)
+        break
+PY
+)
+  if [ -n "$xy" ]; then adb shell input tap $xy; return 0; fi
+  log "could not find '$1' on screen"
+  return 1
+}
+
+adb logcat -c
+adb logcat -c -b crash
+
+# --- 1. Release build: first launch and a real TikTok lookup ---
+adb install -r "$REL" > /dev/null || { log "FAILED to install release APK"; exit 1; }
+adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS || true
+adb shell am start -W -n "$ACT" > /dev/null
+shot 01-release-home-empty 5
+check_crash "release first launch"
+start --es tlrecord.screen library;  shot 02-release-library-empty
+start --es tlrecord.screen settings; shot 03-release-settings
+check_crash "release tabs"
+
+# Share a profile link like the TikTok app would: opens the add sheet and looks the creator up for real.
+adb shell am start -a android.intent.action.SEND -t text/plain \
+  --es android.intent.extra.TEXT "https://www.tiktok.com/@tiktok" -n "$ACT" > /dev/null
+shot 04-release-add-lookup 10
+check_crash "add creator lookup"
+if tap_text "Add to watchlist" || tap_text "anyway"; then
+  shot 05-release-home-watching 15
+  check_crash "added creator, monitor running"
+  start --es com.tlrecord.OPEN_PROFILE tiktok; shot 06-release-profile 4
+  check_crash "profile screen"
+fi
+adb logcat -d -s TLRecord:V AndroidRuntime:E > "$OUT/logcat-release.txt"
+
+# --- 2. Debug build with sample data, for design screenshots ---
+adb install -r "$DBG" > /dev/null || { log "FAILED to install debug APK"; exit 1; }
+adb shell pm clear $PKG > /dev/null
+adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS || true
+start --ez tlrecord.demo true; sleep 4
+adb shell am force-stop $PKG
+DIR=/sdcard/Android/data/$PKG/files/Movies/TLRecord
+adb shell mkdir -p $DIR
+for f in scripts/fixtures/*.mp4; do adb push "$f" $DIR/ > /dev/null; done
+adb shell ls $DIR >> "$RESULT"
+
+for mode in light dark; do
+  if [ $mode = dark ]; then adb shell cmd uimode night yes; else adb shell cmd uimode night no; fi
+  adb shell am force-stop $PKG
+  adb shell am start -W -n "$ACT" --ez tlrecord.demo true > /dev/null
+  shot 10-$mode-home 5
+  start --es tlrecord.screen library; shot 11-$mode-library 5
+  start --es com.tlrecord.OPEN_PROFILE nightdrive.fm; shot 12-$mode-profile 4
+  adb shell input keyevent KEYCODE_BACK
+  start --es tlrecord.screen settings; shot 13-$mode-settings 3
+  check_crash "demo screens ($mode)"
+done
+adb shell cmd uimode night yes
+start --es tlrecord.screen library; sleep 3
+if tap_text "walnut cabinet"; then shot 14-dark-player 5; check_crash "player"; fi
+adb logcat -d -s TLRecord:V AndroidRuntime:E > "$OUT/logcat-debug.txt"
+
+log "done (fail=$FAIL)"
+exit $FAIL
