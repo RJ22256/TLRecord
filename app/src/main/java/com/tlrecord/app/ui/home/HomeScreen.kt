@@ -70,6 +70,8 @@ import com.tlrecord.app.ui.components.gradientFor
 import com.tlrecord.app.ui.glass.GlassScaffold
 import com.tlrecord.app.ui.glass.glassCard
 import com.tlrecord.app.ui.glass.glassEdge
+import com.tlrecord.app.ui.LocalShowPro
+import com.tlrecord.app.ui.pro.ProBadge
 import com.tlrecord.app.ui.rememberNotificationPermission
 import com.tlrecord.app.ui.theme.Brand
 import com.tlrecord.app.ui.theme.LocalExtraColors
@@ -85,6 +87,8 @@ fun HomeScreen(onOpenProfile: (String) -> Unit, onAddCreator: () -> Unit) {
     val progress by store.progress.collectAsStateWithLifecycle()
     val now by rememberNow()
     val askNotifications = rememberNotificationPermission()
+    val isPro by context.container.pro.isPro.collectAsStateWithLifecycle()
+    val showPro = LocalShowPro.current
 
     val activeByUser: Map<String, Recording> = state.recordings
         .filter { it.state == RecordingState.RECORDING && it.source == RecordingSource.LIVE }
@@ -124,6 +128,8 @@ fun HomeScreen(onOpenProfile: (String) -> Unit, onAddCreator: () -> Unit) {
                     recordingCount = activeByUser.size,
                     savedCount = saved,
                     pollSeconds = state.settings.pollSeconds,
+                    isPro = isPro,
+                    onGetPro = showPro,
                     onToggle = { on ->
                         store.updateSettings { it.copy(monitoring = on) }
                         if (on) askNotifications()
@@ -187,6 +193,8 @@ private fun MonitorCard(
     recordingCount: Int,
     savedCount: Int,
     pollSeconds: Int,
+    isPro: Boolean,
+    onGetPro: () -> Unit,
     onToggle: (Boolean) -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
@@ -248,6 +256,28 @@ private fun MonitorCard(
                 Stat("Live now", liveCount, Modifier.weight(1f), highlight = liveCount > 0)
                 Stat("Recording", recordingCount, Modifier.weight(1f), highlight = recordingCount > 0)
                 Stat("Saved", savedCount, Modifier.weight(1f))
+            }
+            if (!isPro) {
+                Spacer(Modifier.height(14.dp))
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(scheme.onSurface.copy(alpha = 0.05f))
+                        .clickable(onClick = onGetPro)
+                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    ProBadge()
+                    Spacer(Modifier.width(10.dp))
+                    Text(
+                        "Free plan records 1 LIVE at a time",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = scheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text("Get Pro", style = MaterialTheme.typography.labelLarge, color = scheme.primary)
+                }
             }
         }
     }
@@ -385,6 +415,13 @@ private fun StatusLine(profile: Profile, status: LiveStatus?, recording: Recordi
                     color = live,
                     fontWeight = FontWeight.SemiBold,
                 )
+            }
+            status?.isLive == true && status.waitingForPro -> {
+                PulsingDot(live, 6.dp)
+                Spacer(Modifier.width(6.dp))
+                Text("LIVE · not recording", style = MaterialTheme.typography.labelMedium, color = live, fontWeight = FontWeight.SemiBold)
+                Spacer(Modifier.width(6.dp))
+                ProBadge()
             }
             status?.isLive == true -> {
                 PulsingDot(live, 6.dp)

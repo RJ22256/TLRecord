@@ -7,8 +7,8 @@ SHOTS=$OUT/screens
 mkdir -p "$SHOTS"
 PKG=com.tlrecord.app
 ACT=$PKG/.MainActivity
-REL=app/build/outputs/apk/release/app-release.apk
-DBG=app/build/outputs/apk/debug/app-debug.apk
+REL=app/build/outputs/apk/galaxy/release/app-galaxy-release.apk
+DBG=app/build/outputs/apk/galaxy/debug/app-galaxy-debug.apk
 RESULT=$OUT/smoke-result.txt
 : > "$RESULT"
 FAIL=0
@@ -141,6 +141,14 @@ adb shell cmd uimode night no
 start --es tlrecord.screen home; sleep 2
 adb shell input swipe 540 1700 540 1000 400
 shot 26-light-home-scrolled 2
+
+# The Pro sheet (Galaxy Store isn't on the emulator, so it shows the unlock button without a price).
+start --ez tlrecord.pro true
+shot 27-light-pro-sheet 3
+check_crash "pro sheet"
+adb shell input keyevent KEYCODE_BACK; sleep 1
+start --es tlrecord.screen settings
+shot 28-light-settings-pro 3
 
 # FLV -> MP4 conversion on a real device, with B-frames and AAC like TikTok sends.
 adb push app/src/test/resources/sample.flv $DIR/convert_test.flv > /dev/null

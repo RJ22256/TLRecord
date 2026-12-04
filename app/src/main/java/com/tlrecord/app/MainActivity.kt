@@ -26,6 +26,8 @@ class MainActivity : ComponentActivity() {
         const val EXTRA_SCREEN = "tlrecord.screen"
         /** Debug builds only: fill the app with sample data for screenshots. */
         const val EXTRA_DEMO = "tlrecord.demo"
+        /** Opens the TLRecord Pro sheet (from the "not recording" notification). */
+        const val EXTRA_SHOW_PRO = "tlrecord.pro"
         /** Debug builds only: convert the FLV at this path to MP4 (used by CI). */
         const val EXTRA_CONVERT = "tlrecord.convert"
     }
@@ -50,6 +52,7 @@ class MainActivity : ComponentActivity() {
 
         val state = container.store.state.value
         if (state.settings.monitoring && state.profiles.isNotEmpty()) RecorderService.sync(this)
+        container.pro.refresh()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -73,6 +76,7 @@ class MainActivity : ComponentActivity() {
         intent ?: return
         val request = when {
             intent.action == Intent.ACTION_SEND -> intent.getStringExtra(Intent.EXTRA_TEXT)?.let { LaunchRequest.Shared(it) }
+            intent.getBooleanExtra(EXTRA_SHOW_PRO, false) -> LaunchRequest.ShowPro
             intent.hasExtra(EXTRA_OPEN_PROFILE) -> intent.getStringExtra(EXTRA_OPEN_PROFILE)?.let { LaunchRequest.OpenProfile(it) }
             intent.hasExtra(EXTRA_SCREEN) -> intent.getStringExtra(EXTRA_SCREEN)?.let { LaunchRequest.OpenTab(it) }
             else -> null

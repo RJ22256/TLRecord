@@ -67,6 +67,7 @@ import com.tlrecord.app.ui.components.LiveBadge
 import com.tlrecord.app.ui.components.SectionHeader
 import com.tlrecord.app.ui.library.RecordingCard
 import com.tlrecord.app.ui.library.rememberRecordingActions
+import com.tlrecord.app.ui.LocalShowPro
 import com.tlrecord.app.ui.rememberNotificationPermission
 import com.tlrecord.app.ui.theme.Brand
 import com.tlrecord.app.util.Format
@@ -82,6 +83,8 @@ fun ProfileScreen(username: String, onBack: () -> Unit, onPlay: (Recording) -> U
     val now by rememberNow()
     val onAction = rememberRecordingActions(onPlay)
     val askNotifications = rememberNotificationPermission()
+    val isPro by context.container.pro.isPro.collectAsStateWithLifecycle()
+    val showPro = LocalShowPro.current
     var menu by remember { mutableStateOf(false) }
     var confirmRemove by remember { mutableStateOf(false) }
 
@@ -187,8 +190,15 @@ fun ProfileScreen(username: String, onBack: () -> Unit, onPlay: (Recording) -> U
                         } else {
                             Button(
                                 onClick = {
-                                    askNotifications()
-                                    RecorderService.recordNow(context, username)
+                                    val othersRecording = state.recordings.any {
+                                        it.state == RecordingState.RECORDING && it.source == RecordingSource.LIVE && it.username != username
+                                    }
+                                    if (!isPro && othersRecording) {
+                                        showPro()
+                                    } else {
+                                        askNotifications()
+                                        RecorderService.recordNow(context, username)
+                                    }
                                 },
                                 modifier = Modifier.weight(1f).height(50.dp),
                             ) {

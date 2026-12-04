@@ -8,3 +8,8 @@
 -dontwarn org.bouncycastle.**
 -dontwarn org.conscrypt.**
 -dontwarn org.openjsse.**
+
+# Samsung In-App Purchase talks to Galaxy Store over AIDL.
+-keep class com.samsung.android.iap.** { *; }
+-keep class com.samsung.android.sdk.iap.lib.** { *; }
+-dontwarn com.samsung.android.sdk.iap.**

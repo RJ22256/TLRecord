@@ -72,6 +72,7 @@ import com.tlrecord.app.ui.home.HomeScreen
 import com.tlrecord.app.ui.library.LibraryScreen
 import com.tlrecord.app.ui.library.SaveLinkDialog
 import com.tlrecord.app.ui.player.PlayerScreen
+import com.tlrecord.app.ui.pro.ProSheet
 import com.tlrecord.app.ui.profile.ProfileScreen
 import com.tlrecord.app.ui.settings.SettingsScreen
 import dev.chrisbanes.haze.HazeState
@@ -81,11 +82,15 @@ import kotlinx.coroutines.launch
 
 val LocalSnackbar = staticCompositionLocalOf<SnackbarHostState> { error("No snackbar host") }
 
+/** Opens the TLRecord Pro sheet from anywhere. */
+val LocalShowPro = staticCompositionLocalOf<() -> Unit> { {} }
+
 /** Something the app was opened for: a notification tap, a share from TikTok, or a test script. */
 sealed interface LaunchRequest {
     data class OpenProfile(val username: String) : LaunchRequest
     data class OpenTab(val route: String) : LaunchRequest
     data class Shared(val text: String) : LaunchRequest
+    data object ShowPro : LaunchRequest
 }
 
 private enum class Tab(val route: String, val label: String, val icon: ImageVector, val selectedIcon: ImageVector) {
@@ -130,6 +135,7 @@ fun AppRoot(requests: StateFlow<LaunchRequest?>, onRequestHandled: () -> Unit) {
 
     var addSheetPrefill by rememberSaveable { mutableStateOf<String?>(null) }
     var linkDialogPrefill by rememberSaveable { mutableStateOf<String?>(null) }
+    var showPro by rememberSaveable { mutableStateOf(false) }
 
     val request by requests.collectAsStateWithLifecycle()
     LaunchedEffect(request) {
@@ -144,6 +150,7 @@ fun AppRoot(requests: StateFlow<LaunchRequest?>, onRequestHandled: () -> Unit) {
                     else -> linkDialogPrefill = r.text
                 }
             }
+            LaunchRequest.ShowPro -> showPro = true
             null -> Unit
         }
         if (request != null) onRequestHandled()
@@ -165,6 +172,7 @@ fun AppRoot(requests: StateFlow<LaunchRequest?>, onRequestHandled: () -> Unit) {
         LocalAppHaze provides appHaze,
         LocalBottomBarSpace provides bottomSpace,
         LocalContentColor provides MaterialTheme.colorScheme.onBackground,
+        LocalShowPro provides { showPro = true },
     ) {
         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
             NavHost(
@@ -229,6 +237,12 @@ fun AppRoot(requests: StateFlow<LaunchRequest?>, onRequestHandled: () -> Unit) {
                 prefill = prefill,
                 onDismiss = { addSheetPrefill = null },
                 onAdded = { username -> scope.launch { snackbar.showSnackbar("Watching @$username") } },
+            )
+        }
+        if (showPro) {
+            ProSheet(
+                onDismiss = { showPro = false },
+                onMessage = { message -> scope.launch { snackbar.showSnackbar(message) } },
             )
         }
         linkDialogPrefill?.let { prefill ->

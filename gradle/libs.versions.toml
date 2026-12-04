@@ -1,5 +1,5 @@
 [versions]
-agp = "8.7.3"
+agp = "8.10.1"
 kotlin = "2.1.0"
 coreKtx = "1.15.0"
 splashscreen = "1.0.1"
@@ -14,6 +14,7 @@ coroutines = "1.9.0"
 serialization = "1.7.3"
 junit = "4.13.2"
 haze = "1.5.4"
+samsungIap = "6.5.2"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -41,6 +42,7 @@ kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-cor
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "serialization" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 haze = { group = "dev.chrisbanes.haze", name = "haze", version.ref = "haze" }
+samsung-iap = { group = "com.samsung.developer", name = "iap", version.ref = "samsungIap" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

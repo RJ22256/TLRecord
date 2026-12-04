@@ -15,6 +15,7 @@ import androidx.lifecycle.lifecycleScope
 import com.tlrecord.app.container
 import com.tlrecord.app.data.LiveStatus
 import com.tlrecord.app.data.Profile
+import com.tlrecord.app.pro.ProLimits
 import com.tlrecord.app.tiktok.TikTokException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -24,6 +25,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.ConcurrentHashMap
 
 /**
@@ -76,12 +78,14 @@ class RecorderService : LifecycleService() {
     private val recordings = ConcurrentHashMap<String, Job>()
     private val downloads = ConcurrentHashMap<String, Job>()
     private val announcedLive = mutableSetOf<String>()
+    private val waitingNotified = mutableSetOf<String>()
     private var monitor: Job? = null
     private var wakeLock: PowerManager.WakeLock? = null
     private var inForeground = false
 
     override fun onCreate() {
         super.onCreate()
+        app.serviceRunning = true
         Notifications.ensureChannels(this)
         // React to the monitoring switch and watchlist changes while running.
         lifecycleScope.launch {
@@ -115,7 +119,10 @@ class RecorderService : LifecycleService() {
     }
 
     override fun onDestroy() {
+        app.serviceRunning = false
+        MonitorAlarmReceiver.cancel(this)
         releaseWakeLock()
+        if (app.checkLock.isHeld) app.checkLock.release()
         super.onDestroy()
     }
 
@@ -144,6 +151,7 @@ class RecorderService : LifecycleService() {
         } else {
             monitor?.cancel()
             monitor = null
+            MonitorAlarmReceiver.cancel(this)
         }
     }
 
@@ -158,7 +166,8 @@ class RecorderService : LifecycleService() {
                 stopSelf()
                 return@post
             }
-            acquireWakeLock()
+            // Keep the CPU awake only while a stream is being saved; checks use short wake-ups.
+            if (recordings.isNotEmpty() || downloads.isNotEmpty()) acquireWakeLock() else releaseWakeLock()
             val s = app.store.state.value
             Notifications.update(
                 this,
@@ -170,12 +179,21 @@ class RecorderService : LifecycleService() {
     private suspend fun monitorLoop() {
         while (currentCoroutineContext().isActive) {
             val state = app.store.state.value
-            for (profile in state.profiles) {
-                check(profile)
-                delay(1_200)
+            app.checkLock.acquire(2 * 60_000L)
+            try {
+                for (profile in state.profiles) {
+                    check(profile)
+                    delay(400)
+                }
+            } finally {
+                if (app.checkLock.isHeld) app.checkLock.release()
             }
             refresh()
-            delay(state.settings.pollSeconds.coerceIn(20, 3_600) * 1_000L)
+            val waitMs = state.settings.pollSeconds.coerceIn(20, 3_600) * 1_000L
+            // While the screen is on the timer below fires on time; while the phone sleeps,
+            // the alarm wakes it (Android may batch these when the phone is idle).
+            MonitorAlarmReceiver.schedule(this, waitMs)
+            withTimeoutOrNull(waitMs) { app.monitorTicks.receive() }
         }
     }
 
@@ -201,6 +219,7 @@ class RecorderService : LifecycleService() {
                 if (willRecord) startRecording(profile.username, manual = false)
             } else {
                 announcedLive.remove(profile.username)
+                waitingNotified.remove(profile.username)
             }
         } catch (e: CancellationException) {
             throw e
@@ -219,6 +238,16 @@ class RecorderService : LifecycleService() {
 
     private fun startRecording(username: String, manual: Boolean) {
         if (recordings.containsKey(username)) return
+        if (!app.pro.isPro.value && recordings.size >= ProLimits.FREE_SIMULTANEOUS_RECORDINGS) {
+            // Free plan: one LIVE at a time. Flag it so the app can explain, and nudge once.
+            app.store.live.value[username]?.let { app.store.setLive(it.copy(waitingForPro = true)) }
+            if (manual || waitingNotified.add(username)) {
+                val name = app.store.profile(username)?.displayName ?: "@$username"
+                Notifications.proLimit(this, username, name, recordings.keys.first())
+            }
+            return
+        }
+        waitingNotified.remove(username)
         val job = lifecycleScope.launch {
             try {
                 val parts = app.recorder.record(username)
@@ -262,7 +291,7 @@ class RecorderService : LifecycleService() {
     private fun acquireWakeLock() {
         if (wakeLock?.isHeld == true) return
         val power = getSystemService(PowerManager::class.java)
-        wakeLock = power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "TLRecord:watch").apply {
+        wakeLock = power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "TLRecord:record").apply {
             setReferenceCounted(false)
             acquire(6 * 60 * 60 * 1000L)
         }

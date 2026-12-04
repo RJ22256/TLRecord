@@ -48,7 +48,7 @@ jobs:
           TLRECORD_KEYSTORE_PASSWORD: ${{ secrets.TLRECORD_KEYSTORE_PASSWORD }}
           TLRECORD_KEY_ALIAS: ${{ secrets.TLRECORD_KEY_ALIAS }}
           TLRECORD_KEY_PASSWORD: ${{ secrets.TLRECORD_KEY_PASSWORD }}
-        run: ./gradlew --no-daemon --stacktrace testDebugUnitTest assembleDebug assembleRelease 2>&1 | tee build.log
+        run: ./gradlew --no-daemon --stacktrace testGalaxyDebugUnitTest assembleGalaxyDebug assembleGalaxyRelease assembleGithubRelease 2>&1 | tee build.log
 
       - name: Probe a real TikTok LIVE
         id: probe
@@ -57,18 +57,20 @@ jobs:
         env:
           TLRECORD_PROBE: "1"
           TLRECORD_PROBE_OUT: ${{ github.workspace }}/ci-out
-        run: ./gradlew --no-daemon testDebugUnitTest --tests '*LiveProbeTest*' --rerun 2>&1 | tail -40
+        run: ./gradlew --no-daemon testGalaxyDebugUnitTest --tests '*LiveProbeTest*' --rerun 2>&1 | tail -40
 
-      - name: Name the APK
+      - name: Name the APKs
         shell: bash
-        run: cp app/build/outputs/apk/release/app-release.apk TLRecord.apk
+        run: |
+          cp app/build/outputs/apk/github/release/app-github-release.apk TLRecord.apk
+          cp app/build/outputs/apk/galaxy/release/app-galaxy-release.apk TLRecord-galaxy-store.apk
 
       - uses: actions/upload-artifact@v4
         with:
           name: TLRecord-apk
           path: |
             TLRecord.apk
-            app/build/outputs/apk/debug/app-debug.apk
+            TLRecord-galaxy-store.apk
 
       - name: Enable KVM for the emulator
         run: |
@@ -100,7 +102,7 @@ jobs:
           mkdir -p ci-out
           [ -f build.log ] && cp build.log ci-out/ || true
           [ -f build.log ] && (grep -nE "^e: |error:|FAILED|What went wrong|Could not|Exception" build.log | head -400 > ci-out/errors.txt) || true
-          mkdir -p ci-out/tests && cp app/build/test-results/testDebugUnitTest/*.xml ci-out/tests/ 2>/dev/null || true
+          mkdir -p ci-out/tests && cp app/build/test-results/testGalaxyDebugUnitTest/*.xml ci-out/tests/ 2>/dev/null || true
           ls -la app/build/outputs/apk/*/ > ci-out/apks.txt 2>/dev/null || true
           echo "sha=$GITHUB_SHA job=$JOB_STATUS smoke=$SMOKE" > ci-out/summary.txt
           cd ci-out

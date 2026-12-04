@@ -59,6 +59,8 @@ data class AppSettings(
     /** Optional TikTok sessionid cookie, only needed for age-restricted LIVEs. Never leaves the device except to tiktok.com. */
     val sessionId: String = "",
     val theme: ThemeMode = ThemeMode.SYSTEM,
+    /** Remembered so Pro keeps working offline; confirmed with the store when the user restores. */
+    val proUnlocked: Boolean = false,
 )
 
 @Serializable
@@ -78,6 +80,8 @@ data class LiveStatus(
     val coverUrl: String? = null,
     val checkedAt: Long = System.currentTimeMillis(),
     val error: String? = null,
+    /** LIVE, but not recorded because the free plan is already recording someone else. */
+    val waitingForPro: Boolean = false,
 )
 
 /** Byte counter for a recording in progress. Kept in memory only. */

@@ -5,7 +5,10 @@ package com.tlrecord.app.ui.settings
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -53,6 +56,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -66,12 +71,14 @@ import com.tlrecord.app.data.Quality
 import com.tlrecord.app.data.ThemeMode
 import com.tlrecord.app.record.Notifications
 import com.tlrecord.app.record.RecorderService
+import com.tlrecord.app.ui.LocalShowPro
 import com.tlrecord.app.ui.LocalSnackbar
 import com.tlrecord.app.ui.components.BrandMark
 import com.tlrecord.app.ui.components.IconTile
 import com.tlrecord.app.ui.glass.GlassFilterChip
 import com.tlrecord.app.ui.glass.GlassScaffold
 import com.tlrecord.app.ui.glass.glassCard
+import com.tlrecord.app.ui.pro.ProBadge
 import com.tlrecord.app.ui.rememberNotificationPermission
 import com.tlrecord.app.ui.theme.Brand
 import com.tlrecord.app.util.Format
@@ -90,6 +97,8 @@ fun SettingsScreen() {
     val scope = rememberCoroutineScope()
     val askNotifications = rememberNotificationPermission()
     var editSession by remember { mutableStateOf(false) }
+    val isPro by container.pro.isPro.collectAsStateWithLifecycle()
+    val showPro = LocalShowPro.current
     val scheme = MaterialTheme.colorScheme
 
     if (editSession) {
@@ -113,6 +122,7 @@ fun SettingsScreen() {
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = padding.calculateTopPadding() + 4.dp, bottom = padding.calculateBottomPadding()),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            item { ProCard(isPro = isPro, onClick = showPro) }
             item {
                 Group("Watching") {
                     SwitchRow(
@@ -132,7 +142,7 @@ fun SettingsScreen() {
                         icon = Icons.Rounded.Timer,
                         tint = scheme.secondary,
                         title = "Check every",
-                        body = "Shorter catches the start of a LIVE; longer saves battery",
+                        body = "Shorter catches the start of a LIVE sooner. While your phone sleeps, Android may space checks out to save battery.",
                     ) {
                         intervals.forEach { seconds ->
                             GlassFilterChip(
@@ -281,6 +291,47 @@ fun SettingsScreen() {
                         },
                     )
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ProCard(isPro: Boolean, onClick: () -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .glassCard(MaterialTheme.shapes.large, strong = true)
+            .background(Brush.linearGradient(listOf(Brand.Rec.copy(alpha = 0.16f), Brand.Violet.copy(alpha = 0.16f))))
+            .clickable(onClick = onClick)
+            .padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        BrandMark(40.dp)
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(if (isPro) "TLRecord" else "Free plan", style = MaterialTheme.typography.titleMedium)
+                if (isPro) {
+                    Spacer(Modifier.width(8.dp))
+                    ProBadge()
+                }
+            }
+            Text(
+                if (isPro) "Unlocked: record as many LIVEs at once as you like" else "Records one LIVE at a time. Pro records several at once.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        if (!isPro) {
+            Spacer(Modifier.width(10.dp))
+            Box(
+                Modifier
+                    .clip(RoundedCornerShape(50))
+                    .background(MaterialTheme.colorScheme.primary)
+                    .padding(horizontal = 14.dp, vertical = 8.dp),
+            ) {
+                Text("Get Pro", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimary)
             }
         }
     }

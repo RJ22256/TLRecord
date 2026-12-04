@@ -33,10 +33,13 @@ object Notifications {
         )
     }
 
-    private fun openApp(context: Context, username: String? = null, requestCode: Int = 0): PendingIntent {
+    private fun openApp(context: Context, username: String? = null, requestCode: Int = 0, showPro: Boolean = false): PendingIntent {
         val intent = Intent(context, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-            .apply { if (username != null) putExtra(MainActivity.EXTRA_OPEN_PROFILE, username) }
+            .apply {
+                if (username != null) putExtra(MainActivity.EXTRA_OPEN_PROFILE, username)
+                if (showPro) putExtra(MainActivity.EXTRA_SHOW_PRO, true)
+            }
         return PendingIntent.getActivity(
             context, requestCode, intent,
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
@@ -114,6 +117,25 @@ object Notifications {
             builder.addAction(0, "Record", serviceAction(context, RecorderService.ACTION_RECORD_NOW, username, id))
         }
         post(context, id, builder.build())
+    }
+
+    /** A second creator went LIVE while the free plan is already recording someone. */
+    fun proLimit(context: Context, username: String, name: String, recordingUser: String) {
+        val id = 3000 + (username.hashCode() and 0xFFFF)
+        val text = "You're recording @$recordingUser. The free plan records one LIVE at a time; TLRecord Pro records both."
+        post(
+            context, id,
+            NotificationCompat.Builder(context, CHANNEL_EVENTS)
+                .setSmallIcon(R.drawable.ic_stat_rec)
+                .setColor(BRAND_RED)
+                .setContentTitle("$name is LIVE, not recording")
+                .setContentText(text)
+                .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+                .setAutoCancel(true)
+                .setContentIntent(openApp(context, requestCode = id, showPro = true))
+                .addAction(0, "Get Pro", openApp(context, requestCode = id + 1, showPro = true))
+                .build(),
+        )
     }
 
     fun message(context: Context, title: String, text: String?, username: String? = null) {

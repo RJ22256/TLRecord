@@ -7,14 +7,29 @@ plugins {
 
 android {
     namespace = "com.tlrecord.app"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.tlrecord.app"
         minSdk = 29
-        targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        targetSdk = 36
+        // Every CI run gets a higher version code, which app stores require for each update.
+        versionCode = 100 + (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0)
+        versionName = "1.0.0"
+        buildConfigField("String", "STORE_URL", "\"https://galaxystore.samsung.com/detail/com.tlrecord.app\"")
+    }
+
+    flavorDimensions += "store"
+    productFlavors {
+        // Samsung Galaxy Store: Pro is bought with Samsung In-App Purchase.
+        create("galaxy") {
+            dimension = "store"
+        }
+        // APKs published on GitHub: same free limit, Pro is only sold on Galaxy Store.
+        create("github") {
+            dimension = "store"
+            applicationIdSuffix = ".github"
+        }
     }
 
     signingConfigs {
@@ -90,6 +105,7 @@ dependencies {
 
     implementation(libs.okhttp)
     implementation(libs.haze)
+    "galaxyImplementation"(libs.samsung.iap)
     implementation(libs.coil.compose)
     implementation(libs.coil.video)
     implementation(libs.kotlinx.coroutines.android)
