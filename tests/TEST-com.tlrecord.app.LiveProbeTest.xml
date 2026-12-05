@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.tlrecord.app.LiveProbeTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-04T23:54:45" hostname="runnervm5g69j" time="14.159">
+  <properties/>
+  <testcase name="recordsARealLive" classname="com.tlrecord.app.LiveProbeTest" time="14.159"/>
+  <system-out><![CDATA[[probe] feed answered 0 bytes: 
+[probe] feed failed: Cannot read Json element because of unexpected end of the input at path: $
+JSON input: 
+[probe] candidates: [tiktok, gbnews, skynews, nbcnews, bbcnews, espn, twitch]
+[probe] @tiktok -> offline
+[probe] @gbnews -> LIVE (hd, h264)
+[probe] recorded 2458641 bytes from @gbnews, header=FLV
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

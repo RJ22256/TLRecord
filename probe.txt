@@ -1,0 +1,7 @@
+feed answered 0 bytes: 
+feed failed: Cannot read Json element because of unexpected end of the input at path: $
+JSON input: 
+candidates: [tiktok, gbnews, skynews, nbcnews, bbcnews, espn, twitch]
+@tiktok -> offline
+@gbnews -> LIVE (hd, h264)
+recorded 2458641 bytes from @gbnews, header=FLV

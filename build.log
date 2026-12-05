@@ -1,0 +1,185 @@
+Downloading https://services.gradle.org/distributions/gradle-8.11.1-bin.zip
+.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+
+Welcome to Gradle 8.11.1!
+
+Here are the highlights of this release:
+ - Parallel load and store for Configuration Cache
+ - Java compilation errors at the end of the build output
+ - Consolidated report for warnings and deprecations
+
+For more details see https://docs.gradle.org/8.11.1/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preGalaxyDebugBuild UP-TO-DATE
+> Task :app:generateGalaxyDebugBuildConfig
+> Task :app:generateGalaxyDebugResValues
+> Task :app:checkGalaxyDebugAarMetadata
+> Task :app:mapGalaxyDebugSourceSetPaths
+> Task :app:generateGalaxyDebugResources
+> Task :app:packageGalaxyDebugResources
+> Task :app:mergeGalaxyDebugResources
+> Task :app:createGalaxyDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksGalaxyDebug
+> Task :app:parseGalaxyDebugLocalResources
+> Task :app:processGalaxyDebugMainManifest
+> Task :app:processGalaxyDebugManifest
+> Task :app:javaPreCompileGalaxyDebug
+> Task :app:processGalaxyDebugManifestForPackage
+> Task :app:preGalaxyDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileGalaxyDebugUnitTest FROM-CACHE
+> Task :app:mergeGalaxyDebugNativeDebugMetadata NO-SOURCE
+> Task :app:mergeGalaxyDebugShaders
+> Task :app:compileGalaxyDebugShaders NO-SOURCE
+> Task :app:generateGalaxyDebugAssets UP-TO-DATE
+> Task :app:mergeGalaxyDebugAssets
+> Task :app:compressGalaxyDebugAssets
+> Task :app:processGalaxyDebugResources
+> Task :app:checkGalaxyDebugDuplicateClasses
+> Task :app:desugarGalaxyDebugFileDependencies
+> Task :app:compileGalaxyDebugKotlin
+> Task :app:mergeExtDexGalaxyDebug
+> Task :app:compileGalaxyDebugJavaWithJavac
+> Task :app:processGalaxyDebugJavaRes
+> Task :app:bundleGalaxyDebugClassesToRuntimeJar
+> Task :app:bundleGalaxyDebugClassesToCompileJar
+> Task :app:dexBuilderGalaxyDebug
+> Task :app:mergeGalaxyDebugGlobalSynthetics
+> Task :app:compileGalaxyDebugUnitTestKotlin
+> Task :app:compileGalaxyDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processGalaxyDebugUnitTestJavaRes
+> Task :app:mergeGalaxyDebugJavaResource
+> Task :app:testGalaxyDebugUnitTest
+> Task :app:mergeLibDexGalaxyDebug
+> Task :app:mergeGalaxyDebugJniLibFolders
+> Task :app:mergeGalaxyDebugNativeLibs
+> Task :app:mergeProjectDexGalaxyDebug
+> Task :app:validateSigningGalaxyDebug
+> Task :app:writeGalaxyDebugAppMetadata
+> Task :app:writeGalaxyDebugSigningConfigVersions
+> Task :app:preGalaxyReleaseBuild UP-TO-DATE
+> Task :app:mergeGalaxyReleaseJniLibFolders
+
+> Task :app:stripGalaxyDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+> Task :app:mergeGalaxyReleaseNativeLibs
+
+> Task :app:stripGalaxyReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+> Task :app:buildKotlinToolingMetadata
+> Task :app:extractGalaxyReleaseNativeSymbolTables
+> Task :app:generateGalaxyReleaseBuildConfig
+> Task :app:mergeGalaxyReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:checkGalaxyReleaseAarMetadata
+> Task :app:checkGalaxyReleaseDuplicateClasses
+> Task :app:generateGalaxyReleaseResValues FROM-CACHE
+> Task :app:mapGalaxyReleaseSourceSetPaths
+> Task :app:generateGalaxyReleaseResources
+> Task :app:packageGalaxyReleaseResources
+> Task :app:parseGalaxyReleaseLocalResources FROM-CACHE
+> Task :app:createGalaxyReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksGalaxyRelease FROM-CACHE
+> Task :app:processGalaxyReleaseMainManifest
+> Task :app:processGalaxyReleaseManifest
+> Task :app:javaPreCompileGalaxyRelease FROM-CACHE
+> Task :app:processGalaxyReleaseManifestForPackage
+> Task :app:mergeGalaxyReleaseArtProfile
+> Task :app:extractProguardFiles
+> Task :app:mergeGalaxyReleaseStartupProfile
+> Task :app:mergeGalaxyReleaseShaders
+> Task :app:compileGalaxyReleaseShaders NO-SOURCE
+> Task :app:generateGalaxyReleaseAssets UP-TO-DATE
+> Task :app:mergeGalaxyReleaseAssets
+> Task :app:packageGalaxyDebug
+> Task :app:createGalaxyDebugApkListingFileRedirect
+> Task :app:assembleGalaxyDebug
+> Task :app:compressGalaxyReleaseAssets
+> Task :app:extractGalaxyReleaseVersionControlInfo
+> Task :app:collectGalaxyReleaseDependencies
+> Task :app:sdkGalaxyReleaseDependencyData
+> Task :app:validateSigningGalaxyRelease
+> Task :app:writeGalaxyReleaseAppMetadata
+> Task :app:writeGalaxyReleaseSigningConfigVersions
+> Task :app:preGithubReleaseBuild UP-TO-DATE
+> Task :app:mergeGithubReleaseJniLibFolders
+> Task :app:mergeGithubReleaseNativeLibs
+
+> Task :app:stripGithubReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+> Task :app:generateGithubReleaseBuildConfig
+> Task :app:extractGithubReleaseNativeSymbolTables FROM-CACHE
+> Task :app:mergeGithubReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:checkGithubReleaseDuplicateClasses
+> Task :app:generateGithubReleaseResValues FROM-CACHE
+> Task :app:checkGithubReleaseAarMetadata
+> Task :app:mapGithubReleaseSourceSetPaths
+> Task :app:generateGithubReleaseResources
+> Task :app:mergeGalaxyReleaseResources
+> Task :app:packageGithubReleaseResources
+> Task :app:parseGithubReleaseLocalResources FROM-CACHE
+> Task :app:createGithubReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksGithubRelease FROM-CACHE
+> Task :app:processGithubReleaseMainManifest
+> Task :app:processGithubReleaseManifest
+> Task :app:processGithubReleaseManifestForPackage
+> Task :app:javaPreCompileGithubRelease FROM-CACHE
+> Task :app:mergeGithubReleaseStartupProfile
+> Task :app:mergeGithubReleaseArtProfile
+> Task :app:mergeGithubReleaseShaders
+> Task :app:compileGithubReleaseShaders NO-SOURCE
+> Task :app:generateGithubReleaseAssets UP-TO-DATE
+> Task :app:mergeGithubReleaseAssets
+> Task :app:compressGithubReleaseAssets FROM-CACHE
+> Task :app:extractGithubReleaseVersionControlInfo
+> Task :app:collectGithubReleaseDependencies
+> Task :app:sdkGithubReleaseDependencyData
+> Task :app:validateSigningGithubRelease
+> Task :app:writeGithubReleaseAppMetadata
+> Task :app:writeGithubReleaseSigningConfigVersions
+> Task :app:processGalaxyReleaseResources
+> Task :app:mergeGithubReleaseResources
+> Task :app:processGithubReleaseResources
+> Task :app:compileGithubReleaseKotlin
+> Task :app:compileGalaxyReleaseKotlin
+> Task :app:compileGithubReleaseJavaWithJavac
+> Task :app:compileGalaxyReleaseJavaWithJavac
+> Task :app:mergeGalaxyReleaseGeneratedProguardFiles
+> Task :app:processGalaxyReleaseJavaRes
+> Task :app:mergeGalaxyReleaseJavaResource
+> Task :app:expandGalaxyReleaseArtProfileWildcards
+> Task :app:generateGalaxyReleaseLintVitalReportModel
+> Task :app:mergeGithubReleaseGeneratedProguardFiles
+> Task :app:processGithubReleaseJavaRes
+> Task :app:expandGithubReleaseArtProfileWildcards
+> Task :app:generateGithubReleaseLintVitalReportModel
+> Task :app:mergeGithubReleaseJavaResource
+> Task :app:minifyGalaxyReleaseWithR8
+> Task :app:lintVitalAnalyzeGalaxyRelease
+> Task :app:lintVitalAnalyzeGithubRelease
+> Task :app:lintVitalReportGithubRelease
+> Task :app:lintVitalGithubRelease
+> Task :app:lintVitalReportGalaxyRelease
+> Task :app:lintVitalGalaxyRelease
+> Task :app:convertShrunkResourcesToBinaryGalaxyRelease
+> Task :app:compileGalaxyReleaseArtProfile
+> Task :app:optimizeGalaxyReleaseResources
+> Task :app:packageGalaxyRelease
+> Task :app:createGalaxyReleaseApkListingFileRedirect
+> Task :app:assembleGalaxyRelease
+> Task :app:minifyGithubReleaseWithR8
+> Task :app:compileGithubReleaseArtProfile
+> Task :app:convertShrunkResourcesToBinaryGithubRelease
+> Task :app:optimizeGithubReleaseResources
+> Task :app:packageGithubRelease
+> Task :app:createGithubReleaseApkListingFileRedirect
+> Task :app:assembleGithubRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796428128689.json
+
+BUILD SUCCESSFUL in 5m 53s
+139 actionable tasks: 128 executed, 11 from cache

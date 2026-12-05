@@ -1,0 +1,300 @@
+12-04 23:56:48.240   518   746 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tlrecord.app/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-04 23:56:48.241   826   860 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-04 23:56:50.131  1459  3463 I BlockstoreStorage: Clearing Blockstore Data for package com.tlrecord.app [CONTEXT service_id=258 ]
+12-04 23:56:50.155  1403  3321 I FontLog : Package com.tlrecord.app has no metadata [CONTEXT service_id=132 ]
+12-04 23:56:52.894   826   860 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-04 23:56:52.894   518   534 I ActivityTaskManager: START u0 {act=android.intent.action.SEND typ=text/plain flg=0x10000000 cmp=com.tlrecord.app/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-04 23:56:53.000   518  2015 D CoreBackPreview: Window{bbf899d u0 com.tlrecord.app/com.tlrecord.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@56a8bd1, mPriority=0, mIsAnimationCallback=false}
+12-04 23:56:53.165   518  2522 I ImeTracker: com.tlrecord.app:d2ed6e65: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-04 23:56:53.240   518  2522 I ImeTracker: com.tlrecord.app:d2ed6e65: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-04 23:56:53.295  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.tlrecord.app fieldId=0 fieldName=null extras=null}, false)
+12-04 23:57:03.583  4672  4672 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 23:57:03.611  4672  4672 I AndroidRuntime: Using default boot image
+12-04 23:57:03.611  4672  4672 I AndroidRuntime: Leaving lock profiling enabled
+12-04 23:57:03.836  4672  4672 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 23:57:05.554  4672  4672 D AndroidRuntime: Shutting down VM
+12-04 23:57:06.475   518   534 I ActivityManager: Background started FGS: Allowed [callingPackage: com.tlrecord.app; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=com.tlrecord.SYNC cmp=com.tlrecord.app/.record.RecorderService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-04 23:57:06.534   518  1793 D CoreBackPreview: Window{bbf899d u0 com.tlrecord.app/com.tlrecord.app.MainActivity}: Setting back callback null
+12-04 23:57:06.539   518  1673 W InputManager-JNI: Input channel object 'bbf899d com.tlrecord.app/com.tlrecord.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-04 23:57:06.695   518  2458 I ImeTracker: com.tlrecord.app:370a580c: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-04 23:57:06.695   518  2458 I ImeTracker: com.tlrecord.app:370a580c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-04 23:57:06.701  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.tlrecord.app fieldId=0 fieldName=null extras=null}, false)
+12-04 23:57:06.818  2913  2946 W om.tlrecord.app: Cleared Reference was only reachable from finalizer (only reported once)
+12-04 23:57:06.820  2913  2946 I om.tlrecord.app: Background young concurrent copying GC freed 53153(2469KB) AllocSpace objects, 5(112KB) LOS objects, 29% free, 5954KB/8491KB, paused 54us,11us total 122.044ms
+12-04 23:57:08.555   826   860 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-04 23:57:08.555   518  2016 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tlrecord.app/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-04 23:57:24.169   826   860 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-04 23:57:24.169   518   810 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tlrecord.app/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-04 23:57:28.718   518   942 I ActivityTaskManager: START u0 {act=android.intent.action.SEND typ=text/plain flg=0x10000000 cmp=com.tlrecord.app/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-04 23:57:28.719   826   860 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-04 23:57:28.763   518  1673 D CoreBackPreview: Window{7c56587 u0 com.tlrecord.app/com.tlrecord.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ba3bdd9, mPriority=0, mIsAnimationCallback=false}
+12-04 23:57:28.933   518   942 I ImeTracker: com.tlrecord.app:28bd1f75: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-04 23:57:28.974   518   942 I ImeTracker: com.tlrecord.app:28bd1f75: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-04 23:57:29.012  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.tlrecord.app fieldId=0 fieldName=null extras=null}, false)
+12-04 23:57:39.135  6382  6382 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 23:57:39.139  6382  6382 I AndroidRuntime: Using default boot image
+12-04 23:57:39.139  6382  6382 I AndroidRuntime: Leaving lock profiling enabled
+12-04 23:57:39.254  6382  6382 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 23:57:40.306  6382  6382 D AndroidRuntime: Shutting down VM
+12-04 23:57:41.211   518  2046 D CoreBackPreview: Window{7c56587 u0 com.tlrecord.app/com.tlrecord.app.MainActivity}: Setting back callback null
+12-04 23:57:41.222   518  2046 W InputManager-JNI: Input channel object '7c56587 com.tlrecord.app/com.tlrecord.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-04 23:57:41.345   518  2318 I ImeTracker: com.tlrecord.app:839bccd8: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-04 23:57:41.345   518  2318 I ImeTracker: com.tlrecord.app:839bccd8: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-04 23:57:41.358  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.tlrecord.app fieldId=0 fieldName=null extras=null}, false)
+12-04 23:57:43.198   518  2318 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tlrecord.app/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-04 23:57:43.200   826   860 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-04 23:58:28.667   518  1821 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tlrecord.app/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-04 23:58:28.667   826   860 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-04 23:58:33.379  6584  6584 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 23:58:33.384  6584  6584 I AndroidRuntime: Using default boot image
+12-04 23:58:33.384  6584  6584 I AndroidRuntime: Leaving lock profiling enabled
+12-04 23:58:33.518  6584  6584 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 23:58:34.565  6584  6584 D AndroidRuntime: Shutting down VM
+12-04 23:58:36.098  2913  3012 D MPEG4Writer: PreAllocation enabled
+12-04 23:58:36.120  2913  3012 D MPEG4Writer: fpathconf _PC_FILESIZEBITS:64
+12-04 23:58:36.122  2913  3012 D MPEG4Writer: File size limit set to 4503599627370495 bytes implicitly
+12-04 23:58:36.122  2913  3012 D MPEG4Writer: MP4WtrCtrlHlpLooper Started
+12-04 23:58:36.122  2913  3012 I MPEG4Writer: limits: 4503599627370495/0 bytes/us, bit rate: -1 bps and the estimated moov size 3192 bytes
+12-04 23:58:36.148  2913  6614 I MPEG4Writer: setStartTimestampUs: 66000
+12-04 23:58:36.148  2913  6614 I MPEG4Writer: Earliest track starting time: 66000
+12-04 23:58:36.150  2913  6615 I MPEG4Writer: setStartTimestampUs: 42000
+12-04 23:58:36.150  2913  6615 I MPEG4Writer: Earliest track starting time: 42000
+12-04 23:58:36.322  2913  6614 I MPEG4Writer: Received total/0-length (877/0) buffers and encoded 877 frames. - Video
+12-04 23:58:36.323  2913  6615 I MPEG4Writer: Received total/0-length (685/0) buffers and encoded 685 frames. - Audio
+12-04 23:58:36.324  2913  6615 I MPEG4Writer: Audio track drift time: 0 us
+12-04 23:58:36.324  2913  3012 D MPEG4Writer: reset()
+12-04 23:58:36.324  2913  3012 D MPEG4Writer: Video track stopping. Stop source
+12-04 23:58:36.324  2913  3012 D MPEG4Writer: Video track source stopping
+12-04 23:58:36.324  2913  3012 D MPEG4Writer: Video track source stopped
+12-04 23:58:36.324  2913  3012 D MPEG4Writer: Video track stopped. Status:0. Stop source
+12-04 23:58:36.324  2913  3012 D MPEG4Writer: Audio track stopping. Stop source
+12-04 23:58:36.324  2913  3012 D MPEG4Writer: Audio track source stopping
+12-04 23:58:36.324  2913  3012 D MPEG4Writer: Audio track source stopped
+12-04 23:58:36.324  2913  3012 D MPEG4Writer: Audio track stopped. Status:0. Stop source
+12-04 23:58:36.324  2913  3012 D MPEG4Writer: Duration from tracks range is [29220000, 29225400] us
+12-04 23:58:36.324  2913  6612 D MPEG4Writer: 0 chunks are written in the last batch
+12-04 23:58:36.325  2913  3012 D MPEG4Writer: WriterThread stopped. Status:0
+12-04 23:58:36.325  2913  3012 I MPEG4Writer: Adjust the moov start time from 42000 us -> -58200 us
+12-04 23:58:36.325  2913  3012 I MPEG4Writer: The mp4 file will not be streamable.
+12-04 23:58:36.325  2913  3012 I MPEG4Writer: MOOV atom was written to the file
+12-04 23:58:36.325  2913  3012 D MPEG4Writer: release()
+12-04 23:58:36.325  2913  3012 D MPEG4Writer: ftruncate mPreAllocateFileEndOffset:2949125 mOffset:2945431 mMdatEndOffset:2925201 diff:3694
+12-04 23:58:36.398  2913  3012 D MPEG4Writer: final fsync() takes 72 ms, file size 2945431
+12-04 23:58:36.398  2913  3012 D MPEG4Writer: MP4WtrCtrlHlpLooper stopped
+12-04 23:58:36.398  2913  3012 D MPEG4Writer: Top 5 write durations(microseconds): #1:142 #2:189 #3:2139 #4:10259 #5:14510
+12-04 23:58:36.399  2913  3012 I TLRecord: gbnews_20261204_235807.flv: wrote 877 frames (720x1280) to gbnews_20261204_235807.mp4
+12-04 23:58:36.399  2913  3012 D MPEG4Writer: reset()
+12-04 23:58:36.399  2913  3012 D MPEG4Writer: Video track stopping. Stop source
+12-04 23:58:36.399  2913  3012 E MPEG4Writer: Stop() called but track is not started or stopped
+12-04 23:58:36.399  2913  3012 D MPEG4Writer: Audio track stopping. Stop source
+12-04 23:58:36.399  2913  3012 E MPEG4Writer: Stop() called but track is not started or stopped
+12-04 23:59:00.552   518  1822 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tlrecord.app/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-04 23:59:00.552   826   860 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-04 23:59:05.640   518   547 I ActivityManager: Force stopping com.tlrecord.app appid=10192 user=-1: installPackageLI
+12-04 23:59:05.642   518   547 I ActivityManager: Killing 2913:com.tlrecord.app/u0a192 (adj 0): stop com.tlrecord.app due to installPackageLI
+12-04 23:59:05.647   518   547 W ActivityTaskManager: Force removing ActivityRecord{28ccbb0 u0 com.tlrecord.app/.MainActivity t8 f}}: app died, no saved state
+12-04 23:59:05.650   518   571 I PackageManager: Update package com.tlrecord.app code path from /data/app/~~crYZbLwNnH-Acjj6tqAujQ==/com.tlrecord.app-zDLQsPn88XS_gT4BlUFFjQ== to /data/app/~~8nNnX5G4UrZCfxGxcm3ovQ==/com.tlrecord.app-antj9rRiEnLo7p5rK44MhQ==; Retain data and using new
+12-04 23:59:05.650   826   860 V WindowManagerShell: Transition requested: android.os.BinderProxy@bc739a3 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.tlrecord.app/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity} numActivities=0 lastActiveTime=40115 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@e7564a0} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-04 23:59:05.655   518   589 I ImeTracker: com.tlrecord.app:45dd23c1: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-04 23:59:05.656   518   589 I ImeTracker: com.tlrecord.app:45dd23c1: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-04 23:59:05.698   518  2013 I WindowManager: WIN DEATH: Window{db3ab7b u0 com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-04 23:59:05.699   518  2013 W InputManager-JNI: Input channel object 'db3ab7b com.tlrecord.app/com.tlrecord.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-04 23:59:05.717   518   974 V ActivityManager: Got obituary of 2913:com.tlrecord.app
+12-04 23:59:05.775   518   541 W WindowManager: Failed to deliver inset control state change to w=Window{db3ab7b u0 com.tlrecord.app/com.tlrecord.app.MainActivity EXITING}
+12-04 23:59:05.876   518   571 I ActivityManager: Force stopping com.tlrecord.app appid=10192 user=0: pkg removed
+12-04 23:59:05.876   518   571 I WindowManager:   Force removing ActivityRecord{28ccbb0 u0 com.tlrecord.app/.MainActivity t8 f} isExiting}
+12-04 23:59:05.876   518   571 W WindowManager: removeAppToken: Attempted to remove non-existing token: Token{eaf2dc ActivityRecord{28ccbb0 u0 com.tlrecord.app/.MainActivity t8 f} isExiting}}
+12-04 23:59:06.031   518   798 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='com.tlrecord.app, mAppProcessToken='null'}
+12-04 23:59:06.033  1047  1047 D CarrierSvcBindHelper: onPackageUpdateFinished: com.tlrecord.app
+12-04 23:59:06.033  1047  1047 D CarrierSvcBindHelper: onPackageModified: com.tlrecord.app
+12-04 23:59:06.035   518   633 W PackageConfigPersister: App-specific configuration not found for packageName: com.tlrecord.app and userId: 0
+12-04 23:59:06.052   518   798 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='com.tlrecord.app, mAppProcessToken='null'}
+12-04 23:59:06.055   518   518 I Telecom : CarModeTracker: Package com.tlrecord.app is not tracked.: SSH.oR@AVE🔒
+12-04 23:59:06.078   827   827 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.tlrecord.app, current user: UserHandle{0}, packageChangeEvent: UPDATE, intent user: UserHandle{0}
+12-04 23:59:06.081   518  1823 I ActivityManager: Force stopping com.tlrecord.app appid=10192 user=0: clear data
+12-04 23:59:06.082   518  1823 I WindowManager:   Force removing ActivityRecord{28ccbb0 u0 com.tlrecord.app/.MainActivity t8 f} isExiting}
+12-04 23:59:06.082   518  1823 W WindowManager: removeAppToken: Attempted to remove non-existing token: Token{eaf2dc ActivityRecord{28ccbb0 u0 com.tlrecord.app/.MainActivity t8 f} isExiting}}
+12-04 23:59:06.116   518   518 W AlarmManager: Package com.tlrecord.app, uid 10192 lost permission to set exact alarms!
+12-04 23:59:06.125   518   547 I ActivityManager: Force stopping com.tlrecord.app appid=10192 user=-1: clearApplicationUserData
+12-04 23:59:06.125   518   547 I WindowManager:   Force removing ActivityRecord{28ccbb0 u0 com.tlrecord.app/.MainActivity t8 f} isExiting}
+12-04 23:59:06.125   518   547 W WindowManager: removeAppToken: Attempted to remove non-existing token: Token{eaf2dc ActivityRecord{28ccbb0 u0 com.tlrecord.app/.MainActivity t8 f} isExiting}}
+12-04 23:59:06.199  1047  1343 D ImsResolver: maybeAddedImsService, packageName: com.tlrecord.app
+12-04 23:59:06.410  1047  1047 D CarrierSvcBindHelper: onHandleForceStop: [com.tlrecord.app]
+12-04 23:59:06.784  5623  6751 W SQLiteLog: (28) double-quoted string literal: "com.tlrecord.app"
+12-04 23:59:06.874   518  2014 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tlrecord.app/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-04 23:59:07.012   518  2522 D CoreBackPreview: Window{ddb06ec u0 Splash Screen com.tlrecord.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7a9954e, mPriority=0, mIsAnimationCallback=false}
+12-04 23:59:07.029   518   541 W WindowManager: Failed to deliver inset control state change to w=Window{db3ab7b u0 com.tlrecord.app/com.tlrecord.app.MainActivity EXITING}
+12-04 23:59:07.066   518   548 I ActivityManager: Start proc 6805:com.tlrecord.app/u0a192 for next-top-activity {com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-04 23:59:07.086   518   540 I ActivityTaskManager: Destroy timeout of remove-task, attempt to kill Task{f156b4f #8 type=standard A=10192:com.tlrecord.app}
+12-04 23:59:07.086   518   540 I ActivityManager: Killing 6805:com.tlrecord.app/u0a192 (adj -10000): remove task
+12-04 23:59:07.091   827   827 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_DATA_CLEARED for com.tlrecord.app for u0
+12-04 23:59:07.103  1687  2547 D MediaProvider: Deleted 0 Android/media items belonging to com.tlrecord.app on /data/user/0/com.google.android.providers.media.module/databases/external.db
+12-04 23:59:07.127  5581  6810 I ProximityAuth: [RecentAppsMediator] Package added: (user=UserHandle{0}) com.tlrecord.app
+12-04 23:59:07.143  5623  5739 I Icing   : doRemovePackageData com.tlrecord.app
+12-04 23:59:07.171  1687  2547 D MediaGrants: Removed 0 media_grants for 0 user for com.tlrecord.app. Reason: Package orphaned
+12-04 23:59:07.180  5581  6822 I FontLog : Package com.tlrecord.app has no metadata [CONTEXT service_id=132 ]
+12-04 23:59:07.297  1694  1694 I AiAiEcho: AppFetcherImpl onPackageChanged com.tlrecord.app.
+12-04 23:59:07.325  1694  3474 I AiAiEcho: AppIndexer Package:[com.tlrecord.app] UserProfile:[0] Enabled:[true].
+12-04 23:59:07.327  1694  3474 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.tlrecord.app], userId:[0], reason:[package is updated.].
+12-04 23:59:10.733   518   537 V WindowManager: Sent Transition #17 createdAt=12-04 23:59:05.647 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.tlrecord.app/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity} numActivities=0 lastActiveTime=40115 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{c69ad94 Task{f156b4f #8 type=standard A=10192:com.tlrecord.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-04 23:59:10.734   518   537 V WindowManager:     info={id=17 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{1e1626 Task{882d0f #9 type=standard A=10192:com.tlrecord.app}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=9)/@0x89e7d68 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{c69ad94 Task{f156b4f #8 type=standard A=10192:com.tlrecord.app}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0x4d1ffef sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{3e87c78 token=android.os.Binder@42ae9db})/@0x45988b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-04 23:59:10.753   518  2008 W WindowManager: Exception thrown during dispatchAppVisibility Window{db3ab7b u0 com.tlrecord.app/com.tlrecord.app.MainActivity EXITING}
+12-04 23:59:10.755   518  2008 W WindowManager: Failed to deliver inset control state change to w=Window{db3ab7b u0 com.tlrecord.app/com.tlrecord.app.MainActivity EXITING}
+12-04 23:59:10.992   518  2317 I ActivityManager: Force stopping com.tlrecord.app appid=10192 user=0: from pid 6847
+12-04 23:59:10.992   518  2317 I WindowManager:   Force removing ActivityRecord{e095c58 u0 com.tlrecord.app/.MainActivity t9}
+12-04 23:59:10.992   518   546 W UsageStatsService: Unexpected activity event reported! (com.tlrecord.app/com.tlrecord.app.MainActivity event : 23 instanceId : 5239196)
+12-04 23:59:10.993   518  2317 W InputManager-JNI: Input channel object 'ddb06ec Splash Screen com.tlrecord.app (client)' was disposed without first being removed with the input manager!
+12-04 23:59:11.029  1047  1047 D CarrierSvcBindHelper: onHandleForceStop: [com.tlrecord.app]
+12-04 23:59:11.491   518  2380 I ActivityManager: Force stopping com.tlrecord.app appid=10192 user=0: from pid 6867
+12-04 23:59:11.493  1047  1047 D CarrierSvcBindHelper: onHandleForceStop: [com.tlrecord.app]
+12-04 23:59:11.513   518  2380 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tlrecord.app/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-04 23:59:11.540   518  2008 D CoreBackPreview: Window{9e18ea4 u0 Splash Screen com.tlrecord.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@cf63fc2, mPriority=0, mIsAnimationCallback=false}
+12-04 23:59:11.540   518   548 I ActivityManager: Start proc 6875:com.tlrecord.app/u0a192 for next-top-activity {com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-04 23:59:11.540   826   860 V WindowManagerShell: Transition requested: android.os.BinderProxy@dec3815 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.tlrecord.app/.MainActivity } baseActivity=ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity} topActivity=ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity} origActivity=null realActivity=ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity} numActivities=1 lastActiveTime=196964 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@be8772a} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{ac5b91b com.tlrecord.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-04 23:59:11.611  6875  6875 I om.tlrecord.app: Late-enabling -Xcheck:jni
+12-04 23:59:11.655   518   537 V WindowManager: Sent Transition #18 createdAt=12-04 23:59:11.510 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.tlrecord.app/.MainActivity } baseActivity=ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity} topActivity=ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity} origActivity=null realActivity=ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity} numActivities=1 lastActiveTime=196964 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{e060e3c Task{4efbaf8 #10 type=standard A=10192:com.tlrecord.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{f5287c5 com.tlrecord.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-04 23:59:11.655   518   537 V WindowManager:     info={id=18 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{e060e3c Task{4efbaf8 #10 type=standard A=10192:com.tlrecord.app}}} m=OPEN f=NONE leash=Surface(name=Task=10)/@0x3faf110 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{d475032 Task{b7dfd7d #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x71e3d7c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-04 23:59:11.714  6875  6875 I om.tlrecord.app: Using CollectorTypeCC GC.
+12-04 23:59:11.716  6875  6875 W om.tlrecord.app: Unexpected CPU variant for x86: x86_64.
+12-04 23:59:11.716  6875  6875 W om.tlrecord.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-04 23:59:11.903  6875  6875 W ziparchive: Unable to open '/data/app/~~8nNnX5G4UrZCfxGxcm3ovQ==/com.tlrecord.app-antj9rRiEnLo7p5rK44MhQ==/base.dm': No such file or directory
+12-04 23:59:11.903  6875  6875 W ziparchive: Unable to open '/data/app/~~8nNnX5G4UrZCfxGxcm3ovQ==/com.tlrecord.app-antj9rRiEnLo7p5rK44MhQ==/base.dm': No such file or directory
+12-04 23:59:12.059  6875  6875 D nativeloader: Configuring clns-6 for other apk /data/app/~~8nNnX5G4UrZCfxGxcm3ovQ==/com.tlrecord.app-antj9rRiEnLo7p5rK44MhQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~8nNnX5G4UrZCfxGxcm3ovQ==/com.tlrecord.app-antj9rRiEnLo7p5rK44MhQ==/lib/x86_64:/data/app/~~8nNnX5G4UrZCfxGxcm3ovQ==/com.tlrecord.app-antj9rRiEnLo7p5rK44MhQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.tlrecord.app
+12-04 23:59:12.065  6875  6875 V GraphicsEnvironment: ANGLE GameManagerService for com.tlrecord.app: false
+12-04 23:59:12.065  6875  6875 V GraphicsEnvironment: com.tlrecord.app is not listed in per-application setting
+12-04 23:59:12.158   518   908 I ActivityManager: Background started FGS: Allowed [callingPackage: com.tlrecord.app; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=com.tlrecord.SYNC cmp=com.tlrecord.app/.record.RecorderService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-04 23:59:12.367   518   908 D CoreBackPreview: Window{23dec35 u0 com.tlrecord.app/com.tlrecord.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@52fc796, mPriority=0, mIsAnimationCallback=false}
+12-04 23:59:13.612   518   537 W ziparchive: Unable to open '/data/app/~~8nNnX5G4UrZCfxGxcm3ovQ==/com.tlrecord.app-antj9rRiEnLo7p5rK44MhQ==/base.dm': No such file or directory
+12-04 23:59:13.614   518   537 I ActivityTaskManager: Displayed com.tlrecord.app/.MainActivity for user 0: +2s102ms
+12-04 23:59:13.677   518   908 W InputManager-JNI: Input channel object '9e18ea4 Splash Screen com.tlrecord.app (client)' was disposed without first being removed with the input manager!
+12-04 23:59:13.677   518  2014 D CoreBackPreview: Window{9e18ea4 u0 Splash Screen com.tlrecord.app EXITING}: Setting back callback null
+12-04 23:59:13.995   518  2380 I ImeTracker: com.tlrecord.app:c77e7005: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-04 23:59:13.995   518  2380 I ImeTracker: com.tlrecord.app:c77e7005: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-04 23:59:13.997  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.tlrecord.app fieldId=0 fieldName=null extras=null}, false)
+12-04 23:59:17.422  6875  6909 D ProfileInstaller: Installing profile for com.tlrecord.app
+12-04 23:59:19.318   518  2380 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tlrecord.app/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-04 23:59:19.318   826   860 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-04 23:59:19.961  6875  6882 I om.tlrecord.app: Compiler allocated 5560KB to compile void com.tlrecord.app.ui.library.RecordingCardKt.RecordingCard(com.tlrecord.app.data.Recording, com.tlrecord.app.data.Profile, com.tlrecord.app.data.RecordingProgress, long, kotlin.jvm.functions.Function2, androidx.compose.ui.Modifier, androidx.compose.runtime.Composer, int, int)
+12-04 23:59:24.894   518  2014 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tlrecord.app/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-04 23:59:24.896   826   860 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-04 23:59:29.575   518  2380 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tlrecord.app/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-04 23:59:29.576   826   860 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-04 23:59:33.181   518  2014 I ActivityManager: Force stopping com.tlrecord.app appid=10192 user=0: from pid 7012
+12-04 23:59:33.182   518  2014 I ActivityManager: Killing 6875:com.tlrecord.app/u0a192 (adj 0): stop com.tlrecord.app due to from pid 7012
+12-04 23:59:33.200  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.tlrecord.app fieldId=0 fieldName=null extras=null}, true)
+12-04 23:59:33.215   518  2014 W ActivityTaskManager: Force removing ActivityRecord{ce6125b u0 com.tlrecord.app/.MainActivity t10 f}}: app died, no saved state
+12-04 23:59:33.236  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.tlrecord.app fieldId=0 fieldName=null extras=null}, true)
+12-04 23:59:33.243  1047  1047 D CarrierSvcBindHelper: onHandleForceStop: [com.tlrecord.app]
+12-04 23:59:33.285   518   908 V ActivityManager: Got obituary of 6875:com.tlrecord.app
+12-04 23:59:33.285   518  2013 I WindowManager: WIN DEATH: Window{23dec35 u0 com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-04 23:59:33.285   518  2013 W InputManager-JNI: Input channel object '23dec35 com.tlrecord.app/com.tlrecord.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-04 23:59:33.286   518  2523 I ImeTracker: com.tlrecord.app:a2dd4aac: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-04 23:59:33.286   518  2523 I ImeTracker: com.tlrecord.app:a2dd4aac: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-04 23:59:33.326  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.tlrecord.app fieldId=0 fieldName=null extras=null}, true)
+12-04 23:59:33.338   518  2014 I ActivityTaskManager: Add Task{4efbaf8 #10 type=standard A=10192:com.tlrecord.app} to hidden list because adding Task{a23f74c #11 type=standard A=10192:com.tlrecord.app}
+12-04 23:59:33.342   518  2014 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tlrecord.app/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-04 23:59:33.352   518   548 I ActivityManager: Start proc 7027:com.tlrecord.app/u0a192 for next-top-activity {com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-04 23:59:33.369   518  2522 D CoreBackPreview: Window{95e411 u0 Splash Screen com.tlrecord.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@babc26f, mPriority=0, mIsAnimationCallback=false}
+12-04 23:59:33.392  7027  7027 I om.tlrecord.app: Late-enabling -Xcheck:jni
+12-04 23:59:33.428  7027  7027 I om.tlrecord.app: Using CollectorTypeCC GC.
+12-04 23:59:33.432  7027  7027 W om.tlrecord.app: Unexpected CPU variant for x86: x86_64.
+12-04 23:59:33.432  7027  7027 W om.tlrecord.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-04 23:59:33.623  7027  7027 W ziparchive: Unable to open '/data/app/~~8nNnX5G4UrZCfxGxcm3ovQ==/com.tlrecord.app-antj9rRiEnLo7p5rK44MhQ==/base.dm': No such file or directory
+12-04 23:59:33.623  7027  7027 W ziparchive: Unable to open '/data/app/~~8nNnX5G4UrZCfxGxcm3ovQ==/com.tlrecord.app-antj9rRiEnLo7p5rK44MhQ==/base.dm': No such file or directory
+12-04 23:59:33.716   518   537 V WindowManager:     info={id=22 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{ed17828 Task{a23f74c #11 type=standard A=10192:com.tlrecord.app}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=11)/@0x78fbb1a sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{e060e3c Task{4efbaf8 #10 type=standard A=10192:com.tlrecord.app}}} m=CLOSE f=NONE leash=Surface(name=Task=10)/@0x3faf110 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{8bc8941 Display{#0 state=ON size=1080x2400 ROTATION_0}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x4c57029 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-04 23:59:34.051  7027  7027 D nativeloader: Configuring clns-6 for other apk /data/app/~~8nNnX5G4UrZCfxGxcm3ovQ==/com.tlrecord.app-antj9rRiEnLo7p5rK44MhQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~8nNnX5G4UrZCfxGxcm3ovQ==/com.tlrecord.app-antj9rRiEnLo7p5rK44MhQ==/lib/x86_64:/data/app/~~8nNnX5G4UrZCfxGxcm3ovQ==/com.tlrecord.app-antj9rRiEnLo7p5rK44MhQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.tlrecord.app
+12-04 23:59:34.057  7027  7027 V GraphicsEnvironment: ANGLE GameManagerService for com.tlrecord.app: false
+12-04 23:59:34.057  7027  7027 V GraphicsEnvironment: com.tlrecord.app is not listed in per-application setting
+12-04 23:59:34.163   518  2334 I ActivityManager: Background started FGS: Allowed [callingPackage: com.tlrecord.app; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=com.tlrecord.SYNC cmp=com.tlrecord.app/.record.RecorderService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-04 23:59:34.394   518  2334 D CoreBackPreview: Window{e83896e u0 com.tlrecord.app/com.tlrecord.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9d7462b, mPriority=0, mIsAnimationCallback=false}
+12-04 23:59:35.670   518   537 W ziparchive: Unable to open '/data/app/~~8nNnX5G4UrZCfxGxcm3ovQ==/com.tlrecord.app-antj9rRiEnLo7p5rK44MhQ==/base.dm': No such file or directory
+12-04 23:59:35.671   518   537 I ActivityTaskManager: Displayed com.tlrecord.app/.MainActivity for user 0: +2s338ms
+12-04 23:59:35.711   518  2014 D CoreBackPreview: Window{95e411 u0 Splash Screen com.tlrecord.app}: Setting back callback null
+12-04 23:59:35.712   518  2334 W InputManager-JNI: Input channel object '95e411 Splash Screen com.tlrecord.app (client)' was disposed without first being removed with the input manager!
+12-04 23:59:35.980   518  2334 I ImeTracker: com.tlrecord.app:f022713c: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-04 23:59:35.980   518  2334 I ImeTracker: com.tlrecord.app:f022713c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-04 23:59:35.982  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.tlrecord.app fieldId=0 fieldName=null extras=null}, false)
+12-04 23:59:39.247  7027  7064 D ProfileInstaller: Installing profile for com.tlrecord.app
+12-04 23:59:41.578   518  2334 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tlrecord.app/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-04 23:59:41.579   826   860 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-04 23:59:42.062  7027  7034 I om.tlrecord.app: Compiler allocated 5560KB to compile void com.tlrecord.app.ui.library.RecordingCardKt.RecordingCard(com.tlrecord.app.data.Recording, com.tlrecord.app.data.Profile, com.tlrecord.app.data.RecordingProgress, long, kotlin.jvm.functions.Function2, androidx.compose.ui.Modifier, androidx.compose.runtime.Composer, int, int)
+12-04 23:59:47.418   518  2014 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tlrecord.app/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-04 23:59:47.419   826   860 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-04 23:59:52.156   518  2014 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tlrecord.app/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-04 23:59:52.157   826   860 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-04 23:59:55.893   518  2014 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tlrecord.app/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-04 23:59:55.894   826   860 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-04 23:59:58.959  7145  7145 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 23:59:58.963  7145  7145 I AndroidRuntime: Using default boot image
+12-04 23:59:58.963  7145  7145 I AndroidRuntime: Leaving lock profiling enabled
+12-04 23:59:59.074  7145  7145 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-05 00:00:00.216  7145  7145 D AndroidRuntime: Shutting down VM
+12-05 00:00:01.271  7027  7027 W om.tlrecord.app: Accessing hidden method Landroid/media/AudioTrack;->getLatency()I (unsupported, reflection, allowed)
+12-05 00:00:03.840  7027  7034 I om.tlrecord.app: Compiler allocated 4744KB to compile void com.tlrecord.app.ui.player.PlayerScreenKt$PlayerScreen$6$5.invoke(androidx.compose.animation.AnimatedVisibilityScope, androidx.compose.runtime.Composer, int)
+12-05 00:00:04.785   518  2014 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tlrecord.app/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-05 00:00:04.786   826   860 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-05 00:00:10.639  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.tlrecord.app fieldId=0 fieldName=null extras=null}, true)
+12-05 00:00:10.640   518  2334 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tlrecord.app/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-05 00:00:10.643   826   860 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-05 00:00:10.683  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.tlrecord.app fieldId=0 fieldName=null extras=null}, true)
+12-05 00:00:10.694   518  2014 W InputManager-JNI: Input channel object 'e83896e com.tlrecord.app/com.tlrecord.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-05 00:00:10.697   518  2015 I WindowManager: setOnBackInvokedCallback(): No window state for package:com.tlrecord.app
+12-05 00:00:10.734  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.tlrecord.app fieldId=0 fieldName=null extras=null}, true)
+12-05 00:00:10.846   518  2015 D CoreBackPreview: Window{bcd38ef u0 com.tlrecord.app/com.tlrecord.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@daa8da9, mPriority=0, mIsAnimationCallback=false}
+12-05 00:00:11.261   518  2334 I WindowManager: finishDrawing of relaunch: Window{bcd38ef u0 com.tlrecord.app/com.tlrecord.app.MainActivity} 680ms
+12-05 00:00:11.411   518  2334 I ImeTracker: com.tlrecord.app:447e0753: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-05 00:00:11.411   518  2334 I ImeTracker: com.tlrecord.app:447e0753: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-05 00:00:11.416  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.tlrecord.app fieldId=0 fieldName=null extras=null}, false)
+12-05 00:00:15.945   518  2015 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tlrecord.app/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-05 00:00:15.948   826   860 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-05 00:00:16.021   518  2334 D CoreBackPreview: Window{4fbd1ac u0 com.tlrecord.app/com.tlrecord.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@31f80d6, mPriority=0, mIsAnimationCallback=false}
+12-05 00:00:16.145   518  2334 I ImeTracker: com.tlrecord.app:cf9c921: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-05 00:00:16.145   518  2334 I ImeTracker: com.tlrecord.app:cf9c921: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-05 00:00:16.163  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.tlrecord.app fieldId=0 fieldName=null extras=null}, false)
+12-05 00:00:19.746   518  2317 D CoreBackPreview: Window{4fbd1ac u0 com.tlrecord.app/com.tlrecord.app.MainActivity}: Setting back callback null
+12-05 00:00:19.756   518  2317 W InputManager-JNI: Input channel object '4fbd1ac com.tlrecord.app/com.tlrecord.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-05 00:00:19.792   518  2317 I ImeTracker: com.tlrecord.app:9b578ca0: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-05 00:00:19.792   518  2317 I ImeTracker: com.tlrecord.app:9b578ca0: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-05 00:00:19.796  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.tlrecord.app fieldId=0 fieldName=null extras=null}, false)
+12-05 00:00:20.742   518  2015 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tlrecord.app/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-05 00:00:20.744   826   860 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-05 00:00:24.331   826   860 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.tlrecord.app/com.tlrecord.app.MainActivity}
+12-05 00:00:24.331   518  2015 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tlrecord.app/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-05 00:00:24.338  7027  7076 D MPEG4Writer: PreAllocation enabled
+12-05 00:00:24.338  7027  7076 D MPEG4Writer: fpathconf _PC_FILESIZEBITS:64
+12-05 00:00:24.338  7027  7076 D MPEG4Writer: File size limit set to 4503599627370495 bytes implicitly
+12-05 00:00:24.338  7027  7076 D MPEG4Writer: MP4WtrCtrlHlpLooper Started
+12-05 00:00:24.338  7027  7076 I MPEG4Writer: limits: 4503599627370495/0 bytes/us, bit rate: -1 bps and the estimated moov size 3192 bytes
+12-05 00:00:24.339  7027  7305 I MPEG4Writer: setStartTimestampUs: 67000
+12-05 00:00:24.339  7027  7305 I MPEG4Writer: Earliest track starting time: 67000
+12-05 00:00:24.339  7027  7306 I MPEG4Writer: setStartTimestampUs: 44000
+12-05 00:00:24.339  7027  7306 I MPEG4Writer: Earliest track starting time: 44000
+12-05 00:00:24.346  7027  7076 D MPEG4Writer: reset()
+12-05 00:00:24.346  7027  7076 D MPEG4Writer: Video track stopping. Stop source
+12-05 00:00:24.346  7027  7076 D MPEG4Writer: Video track source stopping
+12-05 00:00:24.346  7027  7076 D MPEG4Writer: Video track source stopped
+12-05 00:00:24.346  7027  7305 I MPEG4Writer: Received total/0-length (60/0) buffers and encoded 60 frames. - Video
+12-05 00:00:24.346  7027  7076 D MPEG4Writer: Video track stopped. Status:0. Stop source
+12-05 00:00:24.346  7027  7306 I MPEG4Writer: Received total/0-length (88/0) buffers and encoded 88 frames. - Audio
+12-05 00:00:24.346  7027  7306 I MPEG4Writer: Audio track drift time: 0 us
+12-05 00:00:24.346  7027  7076 D MPEG4Writer: Audio track stopping. Stop source
+12-05 00:00:24.346  7027  7076 D MPEG4Writer: Audio track source stopping
+12-05 00:00:24.346  7027  7076 D MPEG4Writer: Audio track source stopped
+12-05 00:00:24.347  7027  7076 D MPEG4Writer: Audio track stopped. Status:0. Stop source
+12-05 00:00:24.347  7027  7076 D MPEG4Writer: Duration from tracks range is [2023800, 2043000] us
+12-05 00:00:24.347  7027  7303 D MPEG4Writer: 0 chunks are written in the last batch
+12-05 00:00:24.347  7027  7076 D MPEG4Writer: WriterThread stopped. Status:0
+12-05 00:00:24.347  7027  7076 I MPEG4Writer: Adjust the moov start time from 44000 us -> -23100 us
+12-05 00:00:24.347  7027  7076 I MPEG4Writer: MOOV atom was written to the file
+12-05 00:00:24.347  7027  7076 D MPEG4Writer: release()
+12-05 00:00:24.347  7027  7076 D MPEG4Writer: ftruncate mPreAllocateFileEndOffset:105500 mOffset:3023 mMdatEndOffset:101208 diff:4292
+12-05 00:00:24.348  7027  7076 D MPEG4Writer: final fsync() takes 0 ms, file size 101208
+12-05 00:00:24.348  7027  7076 D MPEG4Writer: MP4WtrCtrlHlpLooper stopped
+12-05 00:00:24.348  7027  7076 D MPEG4Writer: Top 5 write durations(microseconds): #1:14 #2:18 #3:18 #4:19 #5:31
+12-05 00:00:24.348  7027  7076 I TLRecord: convert_test.flv: wrote 60 frames (360x638) to convert_test.mp4
+12-05 00:00:24.348  7027  7076 D MPEG4Writer: reset()
+12-05 00:00:24.348  7027  7076 D MPEG4Writer: Video track stopping. Stop source
+12-05 00:00:24.348  7027  7076 E MPEG4Writer: Stop() called but track is not started or stopped
+12-05 00:00:24.348  7027  7076 D MPEG4Writer: Audio track stopping. Stop source
+12-05 00:00:24.348  7027  7076 E MPEG4Writer: Stop() called but track is not started or stopped
+12-05 00:00:24.348  7027  7027 I TLRecord: convert test: convert_test.flv -> 2064 ms
