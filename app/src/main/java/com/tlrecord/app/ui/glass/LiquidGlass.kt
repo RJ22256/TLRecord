@@ -48,6 +48,14 @@ object LiquidGlass {
     /** Debug builds: draw the blurred glass instead, to compare the two. Set before the UI starts. */
     var turnedOff = false
 
+    /** Debug builds: which glass of the tab bar is liquid (1 bar, 2 lens, 4 button), and logging of every draw. */
+    var parts = 7
+    var trace = false
+
+    internal fun log(message: String) {
+        if (trace) Log.d("TLRecordGlass", message)
+    }
+
     val isSupported: Boolean get() = !turnedOff && available
 
     private fun compiles(): Boolean = try {
@@ -76,7 +84,7 @@ val LocalAppBackdrop = compositionLocalOf<LiquidBackdrop?> { null }
  * With [draw] false it is only recorded: something that only glass sees.
  */
 @Composable
-fun Modifier.liquidSource(backdrop: LiquidBackdrop?, draw: Boolean = true): Modifier {
+fun Modifier.liquidSource(backdrop: LiquidBackdrop?, draw: Boolean = true, name: String = "source"): Modifier {
     if (backdrop == null || !LiquidGlass.isSupported) return this
     val layer = rememberGraphicsLayer()
     DisposableEffect(backdrop, layer) {
@@ -84,8 +92,13 @@ fun Modifier.liquidSource(backdrop: LiquidBackdrop?, draw: Boolean = true): Modi
         onDispose { if (backdrop.layer === layer) backdrop.layer = null }
     }
     return this
-        .onGloballyPositioned { backdrop.position = it.positionInWindow() }
+        .onGloballyPositioned {
+            val at = it.positionInWindow()
+            if (at != backdrop.position) LiquidGlass.log("$name moved to $at")
+            backdrop.position = at
+        }
         .drawWithContent {
+            LiquidGlass.log("$name recorded")
             layer.record { this@drawWithContent.drawContent() }
             if (draw) drawLayer(layer)
         }
@@ -138,14 +151,19 @@ data class LiquidSpec(
  * so animated values read there redraw the glass without recomposing; null draws no glass.
  */
 @Composable
-fun Modifier.liquidGlass(backdrop: LiquidBackdrop?, spec: DrawScope.() -> LiquidSpec?): Modifier {
+fun Modifier.liquidGlass(backdrop: LiquidBackdrop?, name: String = "glass", spec: DrawScope.() -> LiquidSpec?): Modifier {
     if (backdrop == null || !LiquidGlass.isSupported || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return this
     val layer = rememberGraphicsLayer()
     val renderer = remember { LiquidRenderer() }
     val position = remember { mutableStateOf(Offset.Zero) }
     return this
-        .onGloballyPositioned { position.value = it.positionInWindow() }
+        .onGloballyPositioned {
+            val at = it.positionInWindow()
+            if (at != position.value) LiquidGlass.log("$name moved to $at")
+            position.value = at
+        }
         .drawWithContent {
+            LiquidGlass.log("$name drawn")
             val source = backdrop.layer
             val s = spec()
             if (source != null && s != null && s.halfSize.minDimension > 0f) {

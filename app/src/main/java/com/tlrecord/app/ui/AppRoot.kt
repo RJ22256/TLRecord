@@ -183,7 +183,7 @@ fun AppRoot(requests: StateFlow<LaunchRequest?>, onRequestHandled: () -> Unit) {
             NavHost(
                 navController = nav,
                 startDestination = Tab.Watching.route,
-                modifier = Modifier.fillMaxSize().liquidSource(appBackdrop).hazeSource(appHaze),
+                modifier = Modifier.fillMaxSize().liquidSource(appBackdrop, name = "app source").hazeSource(appHaze),
                 enterTransition = { fadeIn() },
                 exitTransition = { fadeOut() },
             ) {

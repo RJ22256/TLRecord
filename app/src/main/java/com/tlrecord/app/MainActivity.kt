@@ -33,6 +33,9 @@ class MainActivity : ComponentActivity() {
         const val EXTRA_CONVERT = "tlrecord.convert"
         /** Debug builds only: true draws the blurred glass instead of liquid glass (CI compares the two). */
         const val EXTRA_NO_LIQUID = "tlrecord.noliquid"
+        /** Debug builds only: which tab bar glass is liquid (LiquidGlass.parts), and draw logging. */
+        const val EXTRA_LIQUID_PARTS = "tlrecord.liquidparts"
+        const val EXTRA_GLASS_TRACE = "tlrecord.glasstrace"
     }
 
     private val requests = MutableStateFlow<LaunchRequest?>(null)
@@ -43,7 +46,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         if (BuildConfig.DEBUG && intent.getBooleanExtra(EXTRA_DEMO, false)) DemoData.seed(this)
-        if (BuildConfig.DEBUG) LiquidGlass.turnedOff = intent.getBooleanExtra(EXTRA_NO_LIQUID, false)
+        if (BuildConfig.DEBUG) {
+            LiquidGlass.turnedOff = intent.getBooleanExtra(EXTRA_NO_LIQUID, false)
+            LiquidGlass.parts = intent.getIntExtra(EXTRA_LIQUID_PARTS, 7)
+            LiquidGlass.trace = intent.getBooleanExtra(EXTRA_GLASS_TRACE, false)
+        }
         debugConvert(intent)
         handle(intent)
 

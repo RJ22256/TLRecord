@@ -153,7 +153,7 @@ fun GlassNavBar(
             if (action != null) last[0] = action
             val shown = last[0]
             if (shown != null) {
-                if (liquid) {
+                if (liquid && (LiquidGlass.parts and 4) != 0) {
                     LiquidRoundButton(shown, backdrop!!, Brand.Rec, GlassNavBarHeight)
                 } else {
                     GlassIconButton(
@@ -236,8 +236,9 @@ private fun LiquidTabBar(
         Box(
             Modifier
                 .matchParentSize()
-                .liquidSource(capsule)
-                .liquidGlass(backdrop) {
+                .liquidSource(capsule, name = "bar source")
+                .liquidGlass(backdrop, name = "bar") {
+                    if ((LiquidGlass.parts and 1) == 0) return@liquidGlass null
                     LiquidSpec(
                         center = size.center,
                         halfSize = size / 2f,
@@ -253,7 +254,7 @@ private fun LiquidTabBar(
 
         // What the lens sees (not drawn itself): the bar, with the tabs in the selected colour,
         // so a tab takes that colour as the lens passes over it.
-        Box(Modifier.matchParentSize().liquidSource(lensView, draw = false)) {
+        Box(Modifier.matchParentSize().liquidSource(lensView, draw = false, name = "lens source")) {
             Box(Modifier.matchParentSize().drawBehind { capsule.layer?.let { drawLayer(it) } })
             TabIcons(tabs, selected, chosen, Modifier.matchParentSize(), dimOthers = false)
         }
@@ -262,7 +263,8 @@ private fun LiquidTabBar(
         Box(
             Modifier
                 .matchParentSize()
-                .liquidGlass(lensView) {
+                .liquidGlass(lensView, name = "lens") {
+                    if ((LiquidGlass.parts and 2) == 0) return@liquidGlass null
                     val pc = press.value.coerceIn(0f, 1f)
                     val frost = 1f - pc
                     val (center, half) = lensRect()
@@ -438,7 +440,7 @@ private fun LiquidRoundButton(action: GlassAction, backdrop: LiquidBackdrop, col
                 scaleX = s
                 scaleY = s
             }
-            .liquidGlass(backdrop) {
+            .liquidGlass(backdrop, name = "button") {
                 val pc = press.value.coerceIn(0f, 1f)
                 val at = if (touch.isSpecified) touch - size.center else Offset.Zero
                 LiquidSpec(

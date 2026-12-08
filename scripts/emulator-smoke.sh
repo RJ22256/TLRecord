@@ -171,6 +171,16 @@ frames "liquid glass"
 adb shell am force-stop $PKG
 adb shell am start -W -n "$ACT" --ez tlrecord.noliquid true > /dev/null; sleep 5
 frames "blurred glass"
+# Each liquid part on its own (1 bar, 2 lens, 4 button), to find any that keeps redrawing.
+for parts in 0 1 2 4; do
+  adb shell am force-stop $PKG
+  adb shell am start -W -n "$ACT" --ei tlrecord.liquidparts $parts > /dev/null; sleep 5
+  frames "liquid parts $parts"
+done
+adb shell am force-stop $PKG
+adb logcat -c
+adb shell am start -W -n "$ACT" --ez tlrecord.glasstrace true > /dev/null; sleep 8
+adb logcat -d -s TLRecordGlass:D | tail -300 > "$OUT/glass-trace.txt"
 adb shell am force-stop $PKG
 for mode in light dark; do
   if [ $mode = dark ]; then adb shell cmd uimode night yes; else adb shell cmd uimode night no; fi
