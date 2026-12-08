@@ -81,6 +81,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.lerp
 import com.tlrecord.app.ui.theme.Brand
 import dev.chrisbanes.haze.HazeState
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlin.math.abs
@@ -466,14 +467,16 @@ private fun LiquidRoundButton(action: GlassAction, backdrop: LiquidBackdrop, col
                     onPress = { at ->
                         touch = at
                         scope.launch { press.animateTo(1f, PressSpring) }
+                        // A flash: the light comes up, holds a moment, then spreads as it fades.
                         scope.launch {
                             spread.snapTo(0f)
                             glow.animateTo(1f, spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 900f))
+                            delay(200)
+                            launch { spread.animateTo(1f, tween(700)) }
+                            glow.animateTo(0f, tween(700))
                         }
                         tryAwaitRelease()
                         scope.launch { press.animateTo(0f, PressSpring) }
-                        scope.launch { spread.animateTo(1f, tween(700)) }
-                        scope.launch { glow.animateTo(0f, tween(700)) }
                     },
                     onTap = { click() },
                 )

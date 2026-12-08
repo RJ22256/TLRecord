@@ -154,25 +154,31 @@ shot 26-light-home-scrolled 2
 # then a held press on the round button (its light and glow).
 if adb logcat -d | grep -q "Liquid glass ready"; then log "ok: liquid glass shader compiled"
 else log "liquid glass shader did not compile:"; adb logcat -d | grep -A4 "Liquid glass unavailable" >> "$RESULT"; FAIL=1; fi
+# The emulator draws on the CPU, so frames are slow: find the controls once, give every step time.
+adb shell cmd uimode night no
+start --es tlrecord.screen home; sleep 5
+FROM=$(find_xy "Watching" bottom); TO=$(find_xy "Settings" bottom); BTN=$(find_xy "Add creator" bottom)
+log "liquid glass: tabs at '$FROM' to '$TO', button at '$BTN'"
+adb shell dumpsys gfxinfo $PKG reset > /dev/null
+sleep 5
+adb shell dumpsys gfxinfo $PKG | grep -E "Total frames|Janky|percentile" > "$OUT/gfxinfo-home.txt"
 for mode in light dark; do
   if [ $mode = dark ]; then adb shell cmd uimode night yes; else adb shell cmd uimode night no; fi
-  start --es tlrecord.screen home; sleep 3
-  FROM=$(find_xy "Watching" bottom); TO=$(find_xy "Settings" bottom)
+  start --es tlrecord.screen home; sleep 5
   if [ -n "$FROM" ] && [ -n "$TO" ]; then
-    adb shell input swipe $FROM $TO 3000 &
-    shot 29-$mode-lens-drag 1.4
+    adb shell input swipe $FROM $TO 6000 &
+    shot 29-$mode-lens-drag 3.5
     wait
-    sleep 1; shot 30-$mode-lens-landed 1
-    start --es tlrecord.screen home; sleep 2
+    shot 30-$mode-lens-landed 6
+    start --es tlrecord.screen home; sleep 4
   else
     log "could not find the tabs for the lens drag"
   fi
-  BTN=$(find_xy "Add creator")
   if [ -n "$BTN" ]; then
-    adb shell input swipe $BTN $BTN 1500 &
-    shot 31-$mode-button-press 0.5
+    adb shell input swipe $BTN $BTN 3000 &
+    shot 31-$mode-button-press 1.2
     wait
-    sleep 1; adb shell input keyevent KEYCODE_BACK; sleep 1
+    sleep 3; adb shell input keyevent KEYCODE_BACK; sleep 2
   fi
   check_crash "liquid glass ($mode)"
 done

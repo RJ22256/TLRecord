@@ -78,7 +78,8 @@ float3 pick(float2 px) {
 }
 
 // What lies behind at p (design units from the middle), as soft as a mip level lod of it:
-// twelve taps on a golden-angle spiral, as wide as that level's texels.
+// taps on a golden-angle spiral, as wide as that level's texels (six for a slight softening,
+// twelve for a wider one).
 float3 backdrop(float2 p, float lod) {
   float2 px = uCenter + p * uUnit;
   if (lod < 0.4) {
@@ -86,6 +87,14 @@ float3 backdrop(float2 p, float lod) {
   }
   float r = 0.56 * exp2(lod);
   float3 sum = float3(0.0);
+  if (r < 3.0) {
+    for (int i = 0; i < 6; i++) {
+      float f = float(i) + 0.5;
+      float a = f * 2.39996323;
+      sum += pick(px + sqrt(f / 6.0) * r * float2(cos(a), sin(a)));
+    }
+    return sum / 6.0;
+  }
   for (int i = 0; i < 12; i++) {
     float f = float(i) + 0.5;
     float a = f * 2.39996323;
