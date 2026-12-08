@@ -1,0 +1,80 @@
+app/build/outputs/apk/:
+total 16
+drwxr-xr-x 4 runner runner 4096 Dec  8 03:55 .
+drwxr-xr-x 6 runner runner 4096 Dec  8 03:52 ..
+drwxr-xr-x 4 runner runner 4096 Dec  8 03:54 galaxy
+drwxr-xr-x 3 runner runner 4096 Dec  8 03:55 github
+
+app/build/outputs/apk/galaxy:
+total 16
+drwxr-xr-x 4 runner runner 4096 Dec  8 03:54 .
+drwxr-xr-x 4 runner runner 4096 Dec  8 03:55 ..
+drwxr-xr-x 2 runner runner 4096 Dec  8 03:52 debug
+drwxr-xr-x 3 runner runner 4096 Dec  8 03:54 release
+
+app/build/outputs/apk/galaxy/debug:
+total 66960
+drwxr-xr-x 2 runner runner     4096 Dec  8 03:52 .
+drwxr-xr-x 4 runner runner     4096 Dec  8 03:54 ..
+-rw-r--r-- 1 runner runner 68554564 Dec  8 03:52 app-galaxy-debug.apk
+-rw-r--r-- 1 runner runner      415 Dec  8 03:52 output-metadata.json
+
+app/build/outputs/apk/galaxy/release:
+total 5116
+drwxr-xr-x 3 runner runner    4096 Dec  8 03:54 .
+drwxr-xr-x 4 runner runner    4096 Dec  8 03:54 ..
+-rw-r--r-- 1 runner runner 5219588 Dec  8 03:54 app-galaxy-release.apk
+drwxr-xr-x 4 runner runner    4096 Dec  8 03:54 baselineProfiles
+-rw-r--r-- 1 runner runner     735 Dec  8 03:54 output-metadata.json
+
+app/build/outputs/apk/galaxy/release/baselineProfiles:
+total 16
+drwxr-xr-x 4 runner runner 4096 Dec  8 03:54 .
+drwxr-xr-x 3 runner runner 4096 Dec  8 03:54 ..
+drwxr-xr-x 2 runner runner 4096 Dec  8 03:54 0
+drwxr-xr-x 2 runner runner 4096 Dec  8 03:54 1
+
+app/build/outputs/apk/galaxy/release/baselineProfiles/0:
+total 16
+drwxr-xr-x 2 runner runner 4096 Dec  8 03:54 .
+drwxr-xr-x 4 runner runner 4096 Dec  8 03:54 ..
+-rw-r--r-- 1 runner runner 6786 Dec  8 03:54 app-galaxy-release.dm
+
+app/build/outputs/apk/galaxy/release/baselineProfiles/1:
+total 16
+drwxr-xr-x 2 runner runner 4096 Dec  8 03:54 .
+drwxr-xr-x 4 runner runner 4096 Dec  8 03:54 ..
+-rw-r--r-- 1 runner runner 6769 Dec  8 03:54 app-galaxy-release.dm
+
+app/build/outputs/apk/github:
+total 12
+drwxr-xr-x 3 runner runner 4096 Dec  8 03:55 .
+drwxr-xr-x 4 runner runner 4096 Dec  8 03:55 ..
+drwxr-xr-x 3 runner runner 4096 Dec  8 03:55 release
+
+app/build/outputs/apk/github/release:
+total 4884
+drwxr-xr-x 3 runner runner    4096 Dec  8 03:55 .
+drwxr-xr-x 3 runner runner    4096 Dec  8 03:55 ..
+-rw-r--r-- 1 runner runner 4982310 Dec  8 03:55 app-github-release.apk
+drwxr-xr-x 4 runner runner    4096 Dec  8 03:55 baselineProfiles
+-rw-r--r-- 1 runner runner     742 Dec  8 03:55 output-metadata.json
+
+app/build/outputs/apk/github/release/baselineProfiles:
+total 16
+drwxr-xr-x 4 runner runner 4096 Dec  8 03:55 .
+drwxr-xr-x 3 runner runner 4096 Dec  8 03:55 ..
+drwxr-xr-x 2 runner runner 4096 Dec  8 03:55 0
+drwxr-xr-x 2 runner runner 4096 Dec  8 03:55 1
+
+app/build/outputs/apk/github/release/baselineProfiles/0:
+total 16
+drwxr-xr-x 2 runner runner 4096 Dec  8 03:55 .
+drwxr-xr-x 4 runner runner 4096 Dec  8 03:55 ..
+-rw-r--r-- 1 runner runner 6810 Dec  8 03:55 app-github-release.dm
+
+app/build/outputs/apk/github/release/baselineProfiles/1:
+total 16
+drwxr-xr-x 2 runner runner 4096 Dec  8 03:55 .
+drwxr-xr-x 4 runner runner 4096 Dec  8 03:55 ..
+-rw-r--r-- 1 runner runner 6765 Dec  8 03:55 app-github-release.dm

@@ -1,0 +1,42 @@
+== --ez tlrecord.noliquid true
+Total frames rendered: 2
+Janky frames: 2 (100.00%)
+50th percentile: 125ms
+90th percentile: 125ms
+50th gpu percentile: 4950ms
+90th gpu percentile: 4950ms
+== --ei tlrecord.liquidparts 1
+Total frames rendered: 4
+Janky frames: 4 (100.00%)
+50th percentile: 350ms
+90th percentile: 450ms
+50th gpu percentile: 4950ms
+90th gpu percentile: 4950ms
+== --ei tlrecord.liquidparts 2
+Total frames rendered: 4
+Janky frames: 4 (100.00%)
+50th percentile: 109ms
+90th percentile: 117ms
+50th gpu percentile: 4950ms
+90th gpu percentile: 4950ms
+== --ei tlrecord.liquidparts 4
+Total frames rendered: 2
+Janky frames: 2 (100.00%)
+50th percentile: 250ms
+90th percentile: 250ms
+50th gpu percentile: 4950ms
+90th gpu percentile: 4950ms
+== --ei tlrecord.liquidparts 7
+Total frames rendered: 9
+Janky frames: 9 (100.00%)
+50th percentile: 150ms
+90th percentile: 800ms
+50th gpu percentile: 4950ms
+90th gpu percentile: 4950ms
+== --ez tlrecord.glasstrace true
+Total frames rendered: 9
+Janky frames: 9 (100.00%)
+50th percentile: 150ms
+90th percentile: 850ms
+50th gpu percentile: 4950ms
+90th gpu percentile: 4950ms

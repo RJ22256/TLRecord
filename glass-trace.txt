@@ -1,0 +1,24 @@
+--------- beginning of main
+12-08 04:03:38.699  7540  7540 D TLRecordGlass: app source recorded
+12-08 04:03:38.727  7540  7540 D TLRecordGlass: app source recorded
+12-08 04:03:39.930  7540  7540 D TLRecordGlass: bar source moved to Offset(42.0, 2400.0)
+12-08 04:03:39.930  7540  7540 D TLRecordGlass: bar moved to Offset(42.0, 2400.0)
+12-08 04:03:39.930  7540  7540 D TLRecordGlass: lens source moved to Offset(42.0, 2400.0)
+12-08 04:03:39.931  7540  7540 D TLRecordGlass: lens moved to Offset(42.0, 2400.0)
+12-08 04:03:39.931  7540  7540 D TLRecordGlass: button moved to Offset(870.0, 2400.0)
+12-08 04:03:39.932  7540  7540 D TLRecordGlass: app source recorded
+12-08 04:03:39.933  7540  7540 D TLRecordGlass: bar source recorded
+12-08 04:03:39.933  7540  7540 D TLRecordGlass: bar drawn
+12-08 04:03:39.937  7540  7540 D TLRecordGlass: lens source recorded
+12-08 04:03:39.940  7540  7540 D TLRecordGlass: lens drawn
+12-08 04:03:39.943  7540  7540 D TLRecordGlass: button drawn
+12-08 04:03:40.053  7540  7540 D TLRecordGlass: bar source moved to Offset(42.0, 2143.0)
+12-08 04:03:40.053  7540  7540 D TLRecordGlass: bar moved to Offset(42.0, 2143.0)
+12-08 04:03:40.054  7540  7540 D TLRecordGlass: lens source moved to Offset(42.0, 2143.0)
+12-08 04:03:40.054  7540  7540 D TLRecordGlass: lens moved to Offset(42.0, 2143.0)
+12-08 04:03:40.054  7540  7540 D TLRecordGlass: button moved to Offset(870.0, 2143.0)
+12-08 04:03:40.055  7540  7540 D TLRecordGlass: bar source recorded
+12-08 04:03:40.055  7540  7540 D TLRecordGlass: bar drawn
+12-08 04:03:40.056  7540  7540 D TLRecordGlass: lens source recorded
+12-08 04:03:40.057  7540  7540 D TLRecordGlass: lens drawn
+12-08 04:03:40.057  7540  7540 D TLRecordGlass: button drawn

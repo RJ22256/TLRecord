@@ -1,0 +1,29 @@
+ok: release first launch
+ok: release tabs
+ok: add creator lookup
+ok: added creator, monitor running
+ok: profile screen
+e2e: @gbnews was LIVE during the probe
+e2e: stopped recording
+total 2500
+drwxrws--- 2 u0_a192 ext_data_rw    4096 2026-12-08 03:59 .
+drwxrws--- 3 u0_a192 ext_data_rw    4096 2026-12-08 03:59 ..
+-rw-rw---- 1 u0_a192 ext_data_rw 2535014 2026-12-08 03:59 gbnews_20261208_035918.mp4
+e2e ok: recorded and converted @gbnews to MP4
+ok: e2e recording
+sample_1.mp4
+sample_2.mp4
+sample_3.mp4
+sample_4.mp4
+sample_5.mp4
+sample_6.mp4
+ok: demo screens (light)
+ok: demo screens (dark)
+ok: player
+ok: liquid glass shader compiled
+liquid glass: tabs at '176 2227' to '710 2227', button at '954 2227'
+ok: liquid glass (light)
+ok: liquid glass (dark)
+ok: pro sheet
+ok: FLV converted to MP4
+done (fail=0)
