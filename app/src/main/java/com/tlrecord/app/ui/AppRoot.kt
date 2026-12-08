@@ -65,7 +65,10 @@ import com.tlrecord.app.ui.glass.GlassAction
 import com.tlrecord.app.ui.glass.GlassNavBar
 import com.tlrecord.app.ui.glass.GlassNavBarHeight
 import com.tlrecord.app.ui.glass.GlassTab
+import com.tlrecord.app.ui.glass.LiquidBackdrop
+import com.tlrecord.app.ui.glass.LocalAppBackdrop
 import com.tlrecord.app.ui.glass.LocalAppHaze
+import com.tlrecord.app.ui.glass.liquidSource
 import com.tlrecord.app.ui.glass.LocalBottomBarSpace
 import com.tlrecord.app.ui.home.AddCreatorSheet
 import com.tlrecord.app.ui.home.HomeScreen
@@ -157,6 +160,7 @@ fun AppRoot(requests: StateFlow<LaunchRequest?>, onRequestHandled: () -> Unit) {
     }
 
     val appHaze = remember { HazeState() }
+    val appBackdrop = remember { LiquidBackdrop() }
     val showBar = Tab.entries.any { it.route == route }
     val navInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val bottomSpace = if (showBar) navInset + GlassNavBarHeight + 28.dp else navInset + 16.dp
@@ -170,6 +174,7 @@ fun AppRoot(requests: StateFlow<LaunchRequest?>, onRequestHandled: () -> Unit) {
     CompositionLocalProvider(
         LocalSnackbar provides snackbar,
         LocalAppHaze provides appHaze,
+        LocalAppBackdrop provides appBackdrop,
         LocalBottomBarSpace provides bottomSpace,
         LocalContentColor provides MaterialTheme.colorScheme.onBackground,
         LocalShowPro provides { showPro = true },
@@ -178,7 +183,7 @@ fun AppRoot(requests: StateFlow<LaunchRequest?>, onRequestHandled: () -> Unit) {
             NavHost(
                 navController = nav,
                 startDestination = Tab.Watching.route,
-                modifier = Modifier.fillMaxSize().hazeSource(appHaze),
+                modifier = Modifier.fillMaxSize().liquidSource(appBackdrop).hazeSource(appHaze),
                 enterTransition = { fadeIn() },
                 exitTransition = { fadeOut() },
             ) {
@@ -221,6 +226,7 @@ fun AppRoot(requests: StateFlow<LaunchRequest?>, onRequestHandled: () -> Unit) {
                     onSelect = { nav.openTab(Tab.entries[it].route) },
                     haze = appHaze,
                     action = action,
+                    backdrop = appBackdrop,
                 )
             }
 

@@ -28,21 +28,29 @@ check_crash() {
   fi
 }
 
-# Taps the first on-screen element whose text or description matches $1.
-tap_text() {
+# Prints the centre "x y" of the first on-screen element whose text or description matches $1
+# (with "bottom" as $2: the lowest one on screen, such as a tab rather than a title).
+find_xy() {
   adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
   adb pull /sdcard/ui.xml /tmp/ui.xml > /dev/null 2>&1
-  local xy
-  xy=$(python3 - "$1" <<'PY'
+  python3 - "$1" "${2:-first}" <<'PY'
 import re, sys, xml.etree.ElementTree as ET
-want = sys.argv[1]
+want, which = sys.argv[1], sys.argv[2]
+found = []
 for n in ET.parse("/tmp/ui.xml").iter("node"):
     if want in (n.get("text") or "") or want in (n.get("content-desc") or ""):
         x1, y1, x2, y2 = map(int, re.findall(r"\d+", n.get("bounds")))
-        print((x1 + x2) // 2, (y1 + y2) // 2)
-        break
+        found.append(((x1 + x2) // 2, (y1 + y2) // 2))
+if found:
+    x, y = max(found, key=lambda p: p[1]) if which == "bottom" else found[0]
+    print(x, y)
 PY
-)
+}
+
+# Taps the first on-screen element whose text or description matches $1.
+tap_text() {
+  local xy
+  xy=$(find_xy "$1")
   if [ -n "$xy" ]; then adb shell input tap $xy; return 0; fi
   log "could not find '$1' on screen"
   return 1
@@ -141,6 +149,34 @@ adb shell cmd uimode night no
 start --es tlrecord.screen home; sleep 2
 adb shell input swipe 540 1700 540 1000 400
 shot 26-light-home-scrolled 2
+
+# Liquid glass: hold the tab bar and drag, captured mid-drag while the lens is clear and swollen,
+# then a held press on the round button (its light and glow).
+if adb logcat -d | grep -q "Liquid glass ready"; then log "ok: liquid glass shader compiled"
+else log "liquid glass shader did not compile:"; adb logcat -d | grep -A4 "Liquid glass unavailable" >> "$RESULT"; FAIL=1; fi
+for mode in light dark; do
+  if [ $mode = dark ]; then adb shell cmd uimode night yes; else adb shell cmd uimode night no; fi
+  start --es tlrecord.screen home; sleep 3
+  FROM=$(find_xy "Watching" bottom); TO=$(find_xy "Settings" bottom)
+  if [ -n "$FROM" ] && [ -n "$TO" ]; then
+    adb shell input swipe $FROM $TO 3000 &
+    shot 29-$mode-lens-drag 1.4
+    wait
+    sleep 1; shot 30-$mode-lens-landed 1
+    start --es tlrecord.screen home; sleep 2
+  else
+    log "could not find the tabs for the lens drag"
+  fi
+  BTN=$(find_xy "Add creator")
+  if [ -n "$BTN" ]; then
+    adb shell input swipe $BTN $BTN 1500 &
+    shot 31-$mode-button-press 0.5
+    wait
+    sleep 1; adb shell input keyevent KEYCODE_BACK; sleep 1
+  fi
+  check_crash "liquid glass ($mode)"
+done
+adb shell cmd uimode night no
 
 # The Pro sheet (Galaxy Store isn't on the emulator, so it shows the unlock button without a price).
 start --ez tlrecord.pro true

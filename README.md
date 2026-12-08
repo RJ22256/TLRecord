@@ -16,7 +16,7 @@
 - **Past recordings you're allowed to keep.** See [below](#past-lives).
 - **LIVE alerts.** Get notified when a creator goes LIVE, with a one-tap Record button if auto-record is off for them.
 - **TLRecord Pro.** The free version records one LIVE at a time; if a second creator goes LIVE, TLRecord tells you instead of silently skipping them. Pro is a one-time unlock that records several at once.
-- **Liquid-glass design.** A floating frosted tab bar whose selection lens glides and stretches between tabs, frosted top bars that blur the list scrolling beneath them, glass cards over a soft brand glow, and smoked-glass player controls. Light and dark themes, Inter typeface, adaptive/themed icon. Live blur needs Android 12+; Android 10–11 get a solid frosted tint instead.
+- **Liquid-glass design.** On Android 13+ the floating tab bar is real liquid glass: it bends, magnifies and lights what scrolls beneath it, and its selection is a lens that rests as a frosted pill, then clears, swells and magnifies the tabs as it travels. Press and drag along the bar and the lens follows your finger. The round action button is tinted glass that lights up where you press it. Frosted top bars blur the list beneath them, glass cards sit over a soft brand glow, and the player has smoked-glass controls. Light and dark themes, Inter typeface, adaptive/themed icon. Android 12 gets blurred glass instead, Android 10–11 a solid frosted tint.
 
 ## Past LIVEs
 
@@ -47,7 +47,7 @@ For reliable background recording, open TLRecord's **Settings → Battery optimi
 - `record/LiveRecorder` streams the FLV straight to disk, starts a new part if the connection drops mid-LIVE, and hands finished parts to `FlvToMp4` for MP4 conversion (Media3 Transformer is the fallback).
 - `data/Store` keeps the watchlist, library and settings in a small JSON file.
 - `pro/` decides who has Pro. The `galaxy` build flavor sells it with Samsung In-App Purchase (item `tlrecord_pro`); the `github` flavor links to Galaxy Store.
-- `ui/` is Jetpack Compose with Material 3. `ui/glass/` holds the glass system: live backdrop blur via [Haze](https://github.com/chrisbanes/haze), lit edges, the floating tab bar and the frosted scaffold every screen uses.
+- `ui/` is Jetpack Compose with Material 3. `ui/glass/` holds the glass system: liquid glass (an AGSL shader run as a `RenderEffect` over a live recording of the screen, in `LiquidGlass.kt` and `LiquidGlassShader.kt`), live backdrop blur via [Haze](https://github.com/chrisbanes/haze), lit edges, the floating tab bar and the frosted scaffold every screen uses.
 
 Recordings are saved in the app's own folder (`Android/data/com.tlrecord.app/files/Movies/TLRecord`) until you save them to your gallery.
 
@@ -86,3 +86,5 @@ Release builds are signed with the key in the repository secrets `TLRECORD_KEYST
 TLRecord isn't affiliated with TikTok. Recording a stream doesn't give you the right to republish it: keep recordings for personal viewing unless the creator says otherwise, and follow TikTok's terms and the law where you live.
 
 The Inter typeface is used under the SIL Open Font License (see `app/src/main/assets/inter-font-license.txt`).
+
+The liquid glass optics are ported from the WebGL shader of [liquid-glass](https://github.com/bilalgursen/liquid-glass) by Bilal Abdullah Gürşen, under the MIT License. Its licence is shown in the app under Settings › About › Open-source licences.

@@ -7,9 +7,8 @@ import android.net.Uri
 import android.provider.Settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -23,11 +22,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.BatteryChargingFull
 import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.HighQuality
 import androidx.compose.material.icons.rounded.Movie
@@ -77,6 +80,7 @@ import com.tlrecord.app.ui.components.BrandMark
 import com.tlrecord.app.ui.components.IconTile
 import com.tlrecord.app.ui.glass.GlassFilterChip
 import com.tlrecord.app.ui.glass.GlassScaffold
+import com.tlrecord.app.ui.glass.LIQUID_GLASS_LICENSE
 import com.tlrecord.app.ui.glass.glassCard
 import com.tlrecord.app.ui.pro.ProBadge
 import com.tlrecord.app.ui.rememberNotificationPermission
@@ -97,6 +101,7 @@ fun SettingsScreen() {
     val scope = rememberCoroutineScope()
     val askNotifications = rememberNotificationPermission()
     var editSession by remember { mutableStateOf(false) }
+    var showLicenses by remember { mutableStateOf(false) }
     val isPro by container.pro.isPro.collectAsStateWithLifecycle()
     val showPro = LocalShowPro.current
     val scheme = MaterialTheme.colorScheme
@@ -111,6 +116,8 @@ fun SettingsScreen() {
             },
         )
     }
+
+    if (showLicenses) LicensesDialog(onDismiss = { showLicenses = false })
 
     val listState = rememberLazyListState()
     val scrolled by remember { derivedStateOf { listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 8 } }
@@ -290,6 +297,14 @@ fun SettingsScreen() {
                             runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/RJ22256/TLRecord"))) }
                         },
                     )
+                    Divider()
+                    NavRow(
+                        icon = Icons.Rounded.Description,
+                        tint = scheme.onSurfaceVariant,
+                        title = "Open-source licences",
+                        body = "Liquid glass optics from liquid-glass (MIT)",
+                        onClick = { showLicenses = true },
+                    )
                 }
             }
         }
@@ -457,5 +472,22 @@ private fun SessionDialog(current: String, onDismiss: () -> Unit, onSave: (Strin
                 TextButton(onClick = onDismiss) { Text("Cancel") }
             }
         },
+    )
+}
+
+@Composable
+private fun LicensesDialog(onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Open-source licences") },
+        text = {
+            Text(
+                LIQUID_GLASS_LICENSE,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+            )
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Close") } },
     )
 }
