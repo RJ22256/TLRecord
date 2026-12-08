@@ -52,8 +52,8 @@ object LiquidGlass {
     var parts = 7
     var trace = false
 
-    internal fun log(message: String) {
-        if (trace) Log.d("TLRecordGlass", message)
+    internal inline fun log(message: () -> String) {
+        if (trace) Log.d("TLRecordGlass", message())
     }
 
     val isSupported: Boolean get() = !turnedOff && available
@@ -94,11 +94,11 @@ fun Modifier.liquidSource(backdrop: LiquidBackdrop?, draw: Boolean = true, name:
     return this
         .onGloballyPositioned {
             val at = it.positionInWindow()
-            if (at != backdrop.position) LiquidGlass.log("$name moved to $at")
+            if (at != backdrop.position) LiquidGlass.log { "$name moved to $at" }
             backdrop.position = at
         }
         .drawWithContent {
-            LiquidGlass.log("$name recorded")
+            LiquidGlass.log { "$name recorded" }
             layer.record { this@drawWithContent.drawContent() }
             if (draw) drawLayer(layer)
         }
@@ -159,11 +159,11 @@ fun Modifier.liquidGlass(backdrop: LiquidBackdrop?, name: String = "glass", spec
     return this
         .onGloballyPositioned {
             val at = it.positionInWindow()
-            if (at != position.value) LiquidGlass.log("$name moved to $at")
+            if (at != position.value) LiquidGlass.log { "$name moved to $at" }
             position.value = at
         }
         .drawWithContent {
-            LiquidGlass.log("$name drawn")
+            LiquidGlass.log { "$name drawn" }
             val source = backdrop.layer
             val s = spec()
             if (source != null && s != null && s.halfSize.minDimension > 0f) {
