@@ -159,27 +159,20 @@ adb shell cmd uimode night no
 start --es tlrecord.screen home; sleep 5
 FROM=$(find_xy "Watching" bottom); TO=$(find_xy "Settings" bottom); BTN=$(find_xy "Add creator" bottom)
 log "liquid glass: tabs at '$FROM' to '$TO', button at '$BTN'"
-# Frame times on the home screen (CPU-drawn here, so only the comparison means anything):
-# liquid glass, then the blurred glass it replaces.
+# Frames drawn by the idle home screen over 8 s, each from a fresh start: the blurred glass, then
+# liquid glass part by part (1 bar, 2 lens, 4 button, 7 all). Idle glass should draw next to none.
 frames() {
+  adb shell am force-stop $PKG
+  adb shell am start -W -n "$ACT" "$@" > /dev/null; sleep 5
   adb shell dumpsys gfxinfo $PKG reset > /dev/null
   sleep 8
-  { echo "== $1"; adb shell dumpsys gfxinfo $PKG | grep -E "Total frames|Janky frames:|50th|90th"; } >> "$OUT/gfxinfo-home.txt"
+  { echo "== $*"; adb shell dumpsys gfxinfo $PKG | grep -E "Total frames|Janky frames:|50th|90th"; } >> "$OUT/gfxinfo-home.txt"
 }
 : > "$OUT/gfxinfo-home.txt"
-frames "liquid glass"
-adb shell am force-stop $PKG
-adb shell am start -W -n "$ACT" --ez tlrecord.noliquid true > /dev/null; sleep 5
-frames "blurred glass"
-# Each liquid part on its own (1 bar, 2 lens, 4 button), to find any that keeps redrawing.
-for parts in 0 1 2 4; do
-  adb shell am force-stop $PKG
-  adb shell am start -W -n "$ACT" --ei tlrecord.liquidparts $parts > /dev/null; sleep 5
-  frames "liquid parts $parts"
-done
-adb shell am force-stop $PKG
+frames --ez tlrecord.noliquid true
+for parts in 1 2 4 7; do frames --ei tlrecord.liquidparts $parts; done
 adb logcat -c
-adb shell am start -W -n "$ACT" --ez tlrecord.glasstrace true > /dev/null; sleep 8
+frames --ez tlrecord.glasstrace true
 adb logcat -d -s TLRecordGlass:D | tail -300 > "$OUT/glass-trace.txt"
 adb shell am force-stop $PKG
 for mode in light dark; do
