@@ -41,9 +41,14 @@ import kotlin.math.max
  * false and callers draw their blur or tint fallback instead.
  */
 object LiquidGlass {
-    val isSupported: Boolean by lazy {
+    private val available: Boolean by lazy {
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && compiles()
     }
+
+    /** Debug builds: draw the blurred glass instead, to compare the two. Set before the UI starts. */
+    var turnedOff = false
+
+    val isSupported: Boolean get() = !turnedOff && available
 
     private fun compiles(): Boolean = try {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) RuntimeShader(LIQUID_GLASS_SHADER)

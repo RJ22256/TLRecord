@@ -159,9 +159,19 @@ adb shell cmd uimode night no
 start --es tlrecord.screen home; sleep 5
 FROM=$(find_xy "Watching" bottom); TO=$(find_xy "Settings" bottom); BTN=$(find_xy "Add creator" bottom)
 log "liquid glass: tabs at '$FROM' to '$TO', button at '$BTN'"
-adb shell dumpsys gfxinfo $PKG reset > /dev/null
-sleep 5
-adb shell dumpsys gfxinfo $PKG | grep -E "Total frames|Janky|percentile" > "$OUT/gfxinfo-home.txt"
+# Frame times on the home screen (CPU-drawn here, so only the comparison means anything):
+# liquid glass, then the blurred glass it replaces.
+frames() {
+  adb shell dumpsys gfxinfo $PKG reset > /dev/null
+  sleep 8
+  { echo "== $1"; adb shell dumpsys gfxinfo $PKG | grep -E "Total frames|Janky frames:|50th|90th"; } >> "$OUT/gfxinfo-home.txt"
+}
+: > "$OUT/gfxinfo-home.txt"
+frames "liquid glass"
+adb shell am force-stop $PKG
+adb shell am start -W -n "$ACT" --ez tlrecord.noliquid true > /dev/null; sleep 5
+frames "blurred glass"
+adb shell am force-stop $PKG
 for mode in light dark; do
   if [ $mode = dark ]; then adb shell cmd uimode night yes; else adb shell cmd uimode night no; fi
   start --es tlrecord.screen home; sleep 5
@@ -178,7 +188,8 @@ for mode in light dark; do
     adb shell input swipe $BTN $BTN 3000 &
     shot 31-$mode-button-press 1.2
     wait
-    sleep 3; adb shell input keyevent KEYCODE_BACK; sleep 2
+    # Letting go opens the Add creator sheet: close the keyboard, then the sheet.
+    sleep 4; adb shell input keyevent KEYCODE_BACK; sleep 2; adb shell input keyevent KEYCODE_BACK; sleep 2
   fi
   check_crash "liquid glass ($mode)"
 done

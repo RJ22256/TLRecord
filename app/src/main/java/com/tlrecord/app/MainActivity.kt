@@ -13,10 +13,11 @@ import androidx.lifecycle.lifecycleScope
 import com.tlrecord.app.record.RecorderService
 import com.tlrecord.app.ui.AppRoot
 import com.tlrecord.app.ui.LaunchRequest
+import com.tlrecord.app.ui.glass.LiquidGlass
 import com.tlrecord.app.ui.theme.TLRecordTheme
+import java.io.File
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
-import java.io.File
 
 class MainActivity : ComponentActivity() {
 
@@ -30,6 +31,8 @@ class MainActivity : ComponentActivity() {
         const val EXTRA_SHOW_PRO = "tlrecord.pro"
         /** Debug builds only: convert the FLV at this path to MP4 (used by CI). */
         const val EXTRA_CONVERT = "tlrecord.convert"
+        /** Debug builds only: true draws the blurred glass instead of liquid glass (CI compares the two). */
+        const val EXTRA_NO_LIQUID = "tlrecord.noliquid"
     }
 
     private val requests = MutableStateFlow<LaunchRequest?>(null)
@@ -40,6 +43,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         if (BuildConfig.DEBUG && intent.getBooleanExtra(EXTRA_DEMO, false)) DemoData.seed(this)
+        if (BuildConfig.DEBUG) LiquidGlass.turnedOff = intent.getBooleanExtra(EXTRA_NO_LIQUID, false)
         debugConvert(intent)
         handle(intent)
 
